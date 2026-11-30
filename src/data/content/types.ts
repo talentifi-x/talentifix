@@ -56,7 +56,7 @@ export type Block =
   /** A short emphasized line that sums up the section. */
   | { type: "statement"; text: string }
   /** A comparison or reference table; the first column is the row label. */
-  | { type: "table"; head: string[]; rows: string[][]; caption?: string }
+  | { type: "table"; head: string[]; rows: string[][]; caption?: string; mobileLayout?: "stack" }
   /** A boxed note, e.g. a key takeaway. */
   | { type: "callout"; title?: string; text: string }
   /** Hub pages: cards for the listed content pages that are live. */

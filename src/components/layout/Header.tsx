@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
+  ChevronDown,
   X as CloseIcon,
   Menu,
 } from "lucide-react";
@@ -44,10 +45,44 @@ const XLogoIcon = ({
   );
 };
 
-export function Header() {
+type MenuLink = { href: string; label: string };
+
+/** Every published service and talent page, listed under Solutions (built in the root layout). */
+export type SolutionsMenu = { services: MenuLink[]; talent: MenuLink[] };
+
+const ALL_SOLUTIONS: MenuLink = { href: "/solutions", label: "All staffing solutions" };
+
+export function Header({ menu }: { menu: SolutionsMenu }) {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isSolutionsOpen, setIsSolutionsOpen] = useState(false);
+  const [isMobileSolutionsOpen, setIsMobileSolutionsOpen] = useState(false);
+  const menuGroups = [
+    { title: "Staffing services", links: [...menu.services, ALL_SOLUTIONS] },
+    { title: "Technology expertise", links: menu.talent },
+  ];
   const headerRef = useRef<HTMLDivElement>(null);
+  const solutionsRef = useRef<HTMLDivElement>(null);
+  const solutionsButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isSolutionsOpen) return;
+    const closeOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !solutionsRef.current?.contains(event.target)) setIsSolutionsOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsSolutionsOpen(false);
+        solutionsButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [isSolutionsOpen]);
 
   useEffect(() => {
     const header = headerRef.current;
@@ -152,9 +187,29 @@ export function Header() {
             <Link href="/" className={getLinkClasses("/")}>
               Home
             </Link>
-            <Link href="/solutions" className={getLinkClasses("/solutions")}>
-              Solutions
-            </Link>
+            <div ref={solutionsRef} className="relative flex items-center" onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setIsSolutionsOpen(false);
+            }}>
+              <Link href="/solutions" className={getLinkClasses("/solutions")} onClick={() => setIsSolutionsOpen(false)}>
+                Solutions
+              </Link>
+              <button ref={solutionsButtonRef} type="button" aria-label="Show solutions and expertise" aria-expanded={isSolutionsOpen} aria-controls="specialist-navigation" onClick={() => setIsSolutionsOpen(!isSolutionsOpen)} className="ml-1 flex h-11 w-7 items-center justify-center rounded text-dark hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">
+                <ChevronDown className={`size-4 transition-transform ${isSolutionsOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+              </button>
+              {isSolutionsOpen && (
+                // Two columns, centred under the trigger so the panel stays inside a 1024px window.
+                <div id="specialist-navigation" className="absolute left-1/2 top-full grid w-[560px] -translate-x-1/2 grid-cols-2 gap-x-4 rounded-xl border border-gray-200 bg-white p-4 shadow-xl whitespace-normal">
+                  {menuGroups.map((group) => (
+                    <div key={group.title} className="flex flex-col">
+                      <p className="px-3 pb-2 text-sm font-bold text-primary">{group.title}</p>
+                      {group.links.map((item) => (
+                        <Link key={item.href} href={item.href} onClick={() => setIsSolutionsOpen(false)} className="flex min-h-10 items-center rounded px-3 text-[15px] text-dark hover:bg-grey-accent hover:text-primary focus-visible:bg-grey-accent" aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</Link>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
             <Link href="/about" className={getLinkClasses("/about")}>
               About
             </Link>
@@ -215,13 +270,40 @@ export function Header() {
               >
                 About Us
               </Link>
-              <Link
-                href="/solutions"
-                className={getMobileLinkClasses("/solutions")}
-                onClick={closeMobileMenu}
-              >
-                Solutions
-              </Link>
+              <div>
+                <div className="flex items-center justify-between gap-4">
+                  <Link
+                    href="/solutions"
+                    className={getMobileLinkClasses("/solutions")}
+                    onClick={closeMobileMenu}
+                  >
+                    Solutions
+                  </Link>
+                  {/* The full list is long on a phone, so it opens on request. */}
+                  <button
+                    type="button"
+                    aria-label="Show staffing services and technology expertise"
+                    aria-expanded={isMobileSolutionsOpen}
+                    aria-controls="mobile-specialist-navigation"
+                    onClick={() => setIsMobileSolutionsOpen(!isMobileSolutionsOpen)}
+                    className="flex size-11 items-center justify-center rounded-lg text-dark hover:bg-gray-100 hover:text-primary"
+                  >
+                    <ChevronDown className={`size-5 transition-transform ${isMobileSolutionsOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+                  </button>
+                </div>
+                {isMobileSolutionsOpen && (
+                  <div id="mobile-specialist-navigation" className="mt-3 flex flex-col gap-4 border-l-2 border-secondary pl-4">
+                    {menuGroups.map((group) => (
+                      <div key={group.title} className="flex flex-col">
+                        <p className="pb-1 text-sm font-bold text-primary">{group.title}</p>
+                        {group.links.map((item) => (
+                          <Link key={item.href} href={item.href} onClick={closeMobileMenu} className="flex min-h-11 items-center text-[16px] font-medium text-dark hover:text-primary" aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</Link>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
               <Link
                 href="/blog"
                 className={getMobileLinkClasses("/blog")}

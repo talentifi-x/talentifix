@@ -2,6 +2,7 @@ import { CATALOG } from "./catalog";
 import { TALENT_PAGES } from "./pages/talent";
 import { QA_SERVICE_PAGES } from "./pages/softwareTesting";
 import { NEW_PAGES } from "./pages/newSpecialisms";
+import { CLOUD_ERP_PAGES } from "./pages/cloudErp";
 import type { ContentPage, PageKind } from "./types";
 import { validateContentPages } from "./validate";
 
@@ -11,7 +12,7 @@ export type { ContentPage, PageKind } from "./types";
  * Every content page with copy. Pages listed in `catalog.ts` but missing here
  * simply do not exist yet: links to them fall back or disappear.
  */
-export const CONTENT_PAGES: ContentPage[] = [...TALENT_PAGES, ...QA_SERVICE_PAGES, ...NEW_PAGES];
+export const CONTENT_PAGES: ContentPage[] = [...TALENT_PAGES, ...QA_SERVICE_PAGES, ...NEW_PAGES, ...CLOUD_ERP_PAGES];
 
 /** Drafts render only for review builds (SHOW_DRAFT_PAGES=1), never in production. */
 const SHOW_DRAFTS = process.env.SHOW_DRAFT_PAGES === "1";
@@ -55,6 +56,24 @@ export function resolveHref(href: string): string | null {
   if (!entry) return href;
   if (byPath.has(path) && isVisible(byPath.get(path)!)) return hash ? `${path}#${hash}` : path;
   return entry.fallbackHref ?? null;
+}
+
+export type MenuLink = { href: string; label: string };
+
+/**
+ * The header's Solutions menu: every published service page and talent page, in
+ * catalog order. Built on the server and passed to the header, so the page copy
+ * never ships to the browser.
+ */
+export function solutionsMenu(): { services: MenuLink[]; talent: MenuLink[] } {
+  const published = (prefix: string) =>
+    CATALOG.filter((entry) => entry.path.startsWith(prefix))
+      .filter((entry) => {
+        const page = byId.get(entry.id);
+        return page !== undefined && isLive(page);
+      })
+      .map((entry) => ({ href: entry.path, label: entry.navLabel }));
+  return { services: published("/services/"), talent: published("/talent/") };
 }
 
 /** A link to a catalog page by id, using its fallback while the page is not visible. */

@@ -7,6 +7,7 @@ import {
   Bug,
   ChartColumn,
   Cloud,
+  CloudCog,
   CodeXml,
   Database,
   Earth,
@@ -19,6 +20,7 @@ import {
   ShieldCheck,
   Sparkles,
   UserRoundSearch,
+  Workflow,
 } from "lucide-react";
 import { livePages, type ContentPage } from "@data/content";
 import { SITE_URL, absoluteUrl } from "@lib/seo";
@@ -33,9 +35,11 @@ const CARD_COPY: Record<string, { text: string; blurb: string }> = {
   "talent-ai-ml": { text: "AI & machine learning staffing", blurb: "AI, ML and LLM engineers, MLOps, data science and AI leadership." },
   "talent-software": { text: "Software engineering staffing", blurb: "Backend, frontend, full-stack, mobile and platform engineers." },
   "talent-data": { text: "Data & analytics staffing", blurb: "Data analysts, BI developers, data scientists and data architects." },
-  "talent-cloud": { text: "Cloud & DevOps staffing", blurb: "Cloud, DevOps, platform engineering, SRE and FinOps talent." },
+  "talent-cloud": { text: "Cloud & DevOps talent", blurb: "Cloud, DevOps, platform engineering, SRE and FinOps talent." },
   "talent-cyber": { text: "Cybersecurity staffing", blurb: "Security engineering, SOC, IAM, GRC and security leadership." },
-  "talent-erp": { text: "ERP & SAP staffing", blurb: "SAP S/4HANA consultants, integration specialists and ERP leaders." },
+  "talent-erp": { text: "ERP & SAP talent", blurb: "SAP S/4HANA consultants, integration specialists and ERP leaders." },
+  "service-cloud-devops": { text: "Cloud & DevOps staffing", blurb: "Contract and permanent engineers for cloud migrations, platforms and operations." },
+  "service-erp-sap": { text: "ERP & SAP staffing", blurb: "SAP consultants for implementation, S/4HANA migration and ongoing support." },
   "talent-data-engineering": { text: "Senior data engineering talent for cloud analytics", blurb: "Snowflake, Databricks, dbt and real-time streaming engineers." },
   "talent-generative-ai-llm-usa": { text: "Contract generative AI & LLM engineers, USA", blurb: "RAG, fine-tuning and LLMOps engineers on contract or contract-to-hire." },
   "service-software-testing-qa": { text: "Software testing & QA services", blurb: "Manual and automated testing for web, mobile and APIs, built into CI/CD." },
@@ -58,12 +62,21 @@ const CARD_ICON: Record<string, LucideIcon> = {
   "service-fintech-cybersecurity": Landmark,
   "service-automation-testing": FlaskConical,
   "service-offshore-engineering": Earth,
+  // Different from the matching talent cards above, so the two rows don't look repeated.
+  "service-cloud-devops": CloudCog,
+  "service-erp-sap": Workflow,
 };
 
 /** A faded photo behind each card; pages without one keep a plain card. */
 const CARD_IMAGE: Record<string, string> = Object.fromEntries(
   Object.keys(CARD_ICON).map((id) => [id, `/assets/home/cards/${id}.webp`]),
 );
+
+/**
+ * Desktop columns for a group: four, or three when that fills every row
+ * (six cards make two full rows of three instead of four plus two gaps).
+ */
+const desktopColumns = (count: number) => (count % 4 !== 0 && count % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-4");
 
 /** The three engagement models, each linked to its section on /solutions. */
 const MODELS = [
@@ -116,7 +129,7 @@ function LinkGroup({ id, title, links }: { id: string; title: string; links: Spe
         </h3>
         <span aria-hidden="true" className="h-px flex-1 bg-linear-to-r from-primary/25 to-transparent" />
       </div>
-      <ul aria-labelledby={id} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+      <ul aria-labelledby={id} className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${desktopColumns(links.length)} lg:gap-5`}>
         {links.map((link) => {
           const Icon = CARD_ICON[link.id] ?? Layers;
           return (
@@ -130,7 +143,7 @@ function LinkGroup({ id, title, links }: { id: string; title: string; links: Spe
                   src={CARD_IMAGE[link.id]}
                   alt=""
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 340px"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 460px"
                   className="object-cover object-right-top opacity-55 transition-[opacity,transform] duration-500 group-hover:scale-105 group-hover:opacity-70"
                 />
                 {/* Fades the photo to white behind the title and description. */}

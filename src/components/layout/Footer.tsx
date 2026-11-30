@@ -100,6 +100,8 @@ export const Footer = () => {
               {[
                 { name: "Home", href: "/" },
                 { name: "Solutions", href: "/solutions" },
+                { name: "Cloud & DevOps Staffing", href: "/services/cloud-devops-staffing" },
+                { name: "ERP & SAP Staffing", href: "/services/erp-sap-staffing" },
                 { name: "Software Testing & QA", href: "/services/software-testing-qa" },
                 { name: "Blog", href: "/blog" },
                 { name: "Media", href: "/media" },

@@ -306,30 +306,32 @@ export function ContentBlock({ block, posts }: { block: Block; posts: Record<str
         </figure>
       );
 
-    case "table":
+    case "table": {
+      const stacked = block.mobileLayout === "stack";
       return (
         <figure>
           <div className="overflow-x-auto rounded-2xl border border-gray-200/80 bg-white">
-            <table className="w-full min-w-[620px] border-collapse text-left text-[15px]">
-              <thead className="bg-grey-accent">
-                <tr>
+            <table role={stacked ? "table" : undefined} className={`w-full border-collapse text-left ${stacked ? "block text-[16px] md:table" : "min-w-[620px] text-[15px]"}`}>
+              <thead role={stacked ? "rowgroup" : undefined} className={`bg-grey-accent ${stacked ? "sr-only md:not-sr-only md:table-header-group" : ""}`}>
+                <tr role={stacked ? "row" : undefined}>
                   {block.head.map((cell) => (
-                    <th key={cell} scope="col" className="px-5 py-4 font-notch font-bold text-dark align-bottom">
+                    <th key={cell} role={stacked ? "columnheader" : undefined} scope="col" className="px-5 py-4 font-notch font-bold text-dark align-bottom">
                       {cell}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody>
+              <tbody role={stacked ? "rowgroup" : undefined} className={stacked ? "block md:table-row-group" : undefined}>
                 {block.rows.map((row) => (
-                  <tr key={row[0]} className="border-t border-gray-200/80 align-top hover:bg-primary/[0.02]">
+                  <tr key={row[0]} role={stacked ? "row" : undefined} className={`border-t border-gray-200/80 align-top hover:bg-primary/[0.02] ${stacked ? "block md:table-row" : ""}`}>
                     {row.map((cell, i) =>
                       i === 0 ? (
-                        <th key={i} scope="row" className="px-5 py-4 font-semibold text-dark">
+                        <th key={i} role={stacked ? "rowheader" : undefined} scope="row" className={`px-5 py-4 font-semibold text-dark ${stacked ? "block bg-grey-accent/60 md:table-cell md:bg-transparent" : ""}`}>
                           <RichText text={cell} />
                         </th>
                       ) : (
-                        <td key={i} className="px-5 py-4 text-dark/75 leading-relaxed">
+                        <td key={i} role={stacked ? "cell" : undefined} className={`px-5 py-4 text-dark/75 leading-relaxed ${stacked ? "block md:table-cell" : ""}`}>
+                          {stacked && <span aria-hidden="true" className="mb-1 block text-sm font-semibold text-primary md:hidden">{block.head[i]}</span>}
                           <RichText text={cell} />
                         </td>
                       ),
@@ -342,6 +344,7 @@ export function ContentBlock({ block, posts }: { block: Block; posts: Record<str
           {block.caption && <figcaption className="mt-3 text-dark/60 text-[13px]">{block.caption}</figcaption>}
         </figure>
       );
+    }
 
     case "callout":
       return (

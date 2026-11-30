@@ -8,6 +8,7 @@ import { SolutionsContractToHire } from "../../components/solutions/SolutionsCon
 import { SolutionsExecutiveSearch } from "../../components/solutions/SolutionsExecutiveSearch";
 import { SolutionsGuide } from "../../components/solutions/SolutionsGuide";
 import { SolutionsTalent } from "../../components/solutions/SolutionsTalent";
+import { SolutionsSpecialistStaffing } from "../../components/solutions/SolutionsSpecialistStaffing";
 import { SolutionsIncludes } from "../../components/solutions/SolutionsIncludes";
 import { SolutionsBuiltFor } from "../../components/solutions/SolutionsBuiltFor";
 import TheNextStepSection from "@components/home/TheNextStepSection";
@@ -38,6 +39,7 @@ export default function Solutions() {
     <div className="w-full">
       <SolutionsBanner />
       <SolutionsAISpeed />
+      <SolutionsSpecialistStaffing />
       <section id="quality-engineering" className="w-full bg-grey-accent/60 px-site py-16 lg:py-24">
         <div className="max-w-site mx-auto grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-14">
           <div>

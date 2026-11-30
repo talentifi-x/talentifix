@@ -20,6 +20,8 @@ export interface CatalogEntry {
 const SOLUTIONS = { name: "Solutions", href: "/solutions" };
 
 export const CATALOG: CatalogEntry[] = [
+  { id: "service-cloud-devops", kind: "solution", path: "/services/cloud-devops-staffing", navLabel: "Cloud & DevOps Staffing", parent: SOLUTIONS },
+  { id: "service-erp-sap", kind: "solution", path: "/services/erp-sap-staffing", navLabel: "ERP & SAP Staffing", parent: SOLUTIONS },
   { id: "service-software-testing-qa", kind: "solution", path: "/services/software-testing-qa", navLabel: "Software Testing & QA", parent: SOLUTIONS },
   { id: "service-fintech-cybersecurity", kind: "solution", path: "/services/fintech-cybersecurity-staffing", navLabel: "Fintech Cybersecurity Staffing", parent: SOLUTIONS },
   { id: "service-automation-testing", kind: "solution", path: "/services/automation-testing-qa-staffing", navLabel: "Automation Testing Staffing", parent: SOLUTIONS },

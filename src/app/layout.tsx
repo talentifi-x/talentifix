@@ -61,6 +61,7 @@ export const metadata: Metadata = {
 };
 
 import { Header } from "@components/layout/Header";
+import { solutionsMenu } from "@data/content";
 import { Footer } from "@components/layout/Footer";
 import { BackToTop } from "@components/layout/BackToTop";
 import { CookieConsent } from "@components/layout/CookieConsent";
@@ -118,7 +119,7 @@ export default async function RootLayout({
             >
               Skip to main content
             </Link>
-            <Header />
+            <Header menu={solutionsMenu()} />
             <main id="main-content">{children}</main>
             <Footer />
             <BackToTop />
