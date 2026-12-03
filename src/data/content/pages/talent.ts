@@ -465,6 +465,7 @@ export const TALENT_PAGES: ContentPage[] = [
     },
     related: [
       "talent-generative-ai-llm-usa",
+      "talent-mlops",
       "talent-data-engineering",
       "talent-software",
       "talent-data",
@@ -1031,6 +1032,7 @@ export const TALENT_PAGES: ContentPage[] = [
       button: "Discuss Your Software Engineering Requirement",
     },
     related: [
+      "talent-full-stack-saas",
       "service-offshore-engineering",
       "service-automation-testing",
       "talent-ai-ml",
@@ -2245,6 +2247,7 @@ export const TALENT_PAGES: ContentPage[] = [
     },
     related: [
       "service-fintech-cybersecurity",
+      "talent-devsecops",
       "talent-ai-ml",
       "talent-software",
       "talent-data",

@@ -42,6 +42,11 @@ export const CATALOG: CatalogEntry[] = [
   { id: "talent-cyber", kind: "talent", path: "/talent/cybersecurity-talent", navLabel: "Cybersecurity", parent: "hub-talent" },
   { id: "talent-erp", kind: "talent", path: "/talent/erp-sap-talent", navLabel: "ERP & SAP", parent: "hub-talent" },
   { id: "talent-product", kind: "talent", path: "/talent/product-digital-talent", navLabel: "Product & Digital", parent: "hub-talent" },
+  { id: "talent-mlops", kind: "talent", path: "/talent/mlops-engineers-production-ml", navLabel: "MLOps Engineers", parent: "hub-talent" },
+  { id: "talent-cloud-migration", kind: "talent", path: "/talent/cloud-migration-engineers-aws-azure", navLabel: "Cloud Migration Engineers", parent: "hub-talent" },
+  { id: "talent-sap-data-migration", kind: "talent", path: "/talent/sap-s4hana-data-migration-specialists", navLabel: "SAP Data Migration", parent: "hub-talent" },
+  { id: "talent-devsecops", kind: "talent", path: "/talent/devsecops-engineers-cloud-security", navLabel: "DevSecOps Engineers", parent: "hub-talent" },
+  { id: "talent-full-stack-saas", kind: "talent", path: "/talent/full-stack-developers-saas-products", navLabel: "Full Stack Developers", parent: "hub-talent" },
 
   // Solutions (hiring models)
   { id: "solution-it-staffing", kind: "solution", path: "/solutions/it-staffing", navLabel: "IT Staffing", parent: SOLUTIONS, fallbackHref: "/solutions" },

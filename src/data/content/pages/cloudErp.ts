@@ -53,7 +53,7 @@ export const CLOUD_ERP_PAGES: ContentPage[] = [
             ["FinOps specialist", "Connects cloud usage and spending with workload ownership, budgets and optimization decisions."],
             ["Kubernetes engineer", "Operates container platforms, deployment tooling and cluster lifecycle processes."],
           ]),
-          paragraphs("Explore the skills and evaluation criteria on our [Cloud & DevOps talent](/talent/cloud-devops-talent) page. For security-focused financial technology teams, see [fintech cybersecurity staffing](/services/fintech-cybersecurity-staffing)."),
+          paragraphs("Explore the skills and evaluation criteria on our [Cloud & DevOps talent](/talent/cloud-devops-talent) page. For security-focused financial technology teams, see [fintech cybersecurity staffing](/services/fintech-cybersecurity-staffing).", "Our guide to [hiring DevOps and cloud engineers](/blog/how-to-hire-devops-and-cloud-engineers) covers role definitions, interview questions and red flags. For engineers who build security into CI/CD pipelines, see [DevSecOps engineers](/talent/devsecops-engineers-cloud-security)."),
         ],
       },
       {
@@ -65,6 +65,7 @@ export const CLOUD_ERP_PAGES: ContentPage[] = [
             { title: "Platform engineering team", text: "Platform engineers, a DevOps engineer and an SRE for shared tooling, self-service environments and reliable deployment paths." },
             { title: "Reliability team", text: "SREs and observability specialists for monitoring gaps, incident workflows, service objectives and production automation." },
           ], 3),
+          paragraphs("Read: [how to build a cloud migration team](/blog/how-to-build-a-cloud-migration-team), which maps the roles to each migration phase. To add migration capacity now, see [cloud migration engineers for AWS and Azure](/talent/cloud-migration-engineers-aws-azure)."),
         ],
       },
       {
@@ -115,10 +116,10 @@ export const CLOUD_ERP_PAGES: ContentPage[] = [
       { question: "How long does cloud and DevOps hiring take?", answer: "Hiring time depends on the cloud stack, seniority, location, notice period and interview process. TalentiFi-X agrees a search plan after reviewing the requirement and candidate availability. A clear brief, prompt interview feedback and realistic start-date expectations help keep the process moving without lowering the assessment standard." },
     ],
     cta: { heading: "Tell Us What You're Running and What's Changing", text: "Share your cloud platform, delivery milestone and hiring need. Let's define the engineering capability that will move the work forward.", button: "Hire cloud & DevOps engineers" },
-    related: ["talent-cloud", "service-erp-sap", "talent-cyber", "talent-software", "talent-data-engineering", "service-automation-testing", "solution-contract"],
-    relatedPosts: ["how-to-choose-it-staffing-agency-usa", "contract-staffing-india-guide"],
+    related: ["talent-cloud", "talent-cloud-migration", "talent-devsecops", "service-erp-sap", "talent-cyber", "talent-software", "talent-data-engineering", "service-automation-testing", "solution-contract"],
+    relatedPosts: ["how-to-hire-devops-and-cloud-engineers", "how-to-build-a-cloud-migration-team", "how-to-choose-it-staffing-agency-usa", "contract-staffing-india-guide"],
     service: { serviceType: "Cloud and DevOps staffing", areaServed: ["United States", "India"] },
-    updated: "2026-11-30",
+    updated: "2026-12-03",
   },
   {
     id: "talent-cloud",
@@ -231,7 +232,7 @@ export const CLOUD_ERP_PAGES: ContentPage[] = [
       {
         heading: "Ways to Hire Cloud & DevOps Talent",
         blocks: [
-          paragraphs("Contract hiring suits defined migrations and platform builds. Permanent recruitment supports continuing ownership of infrastructure and reliability. Contract-to-hire can help both parties evaluate a senior engineering or leadership role in practice.", "Our [Cloud & DevOps staffing service](/services/cloud-devops-staffing) explains engagement models, team composition and onboarding. Executive search supports heads of cloud, platform and infrastructure when the need includes organizational leadership."),
+          paragraphs("Contract hiring suits defined migrations and platform builds. Permanent recruitment supports continuing ownership of infrastructure and reliability. Contract-to-hire can help both parties evaluate a senior engineering or leadership role in practice.", "Our [Cloud & DevOps staffing service](/services/cloud-devops-staffing) explains engagement models, team composition and onboarding. Executive search supports heads of cloud, platform and infrastructure when the need includes organizational leadership.", "Planning a migration? Read [how to build a cloud migration team](/blog/how-to-build-a-cloud-migration-team), or see our pages on [cloud migration engineers](/talent/cloud-migration-engineers-aws-azure) and [DevSecOps engineers](/talent/devsecops-engineers-cloud-security)."),
         ],
       },
       {
@@ -263,10 +264,10 @@ export const CLOUD_ERP_PAGES: ContentPage[] = [
       { question: "How do you support cloud and DevOps talent hiring for U.S. teams?", answer: "TalentiFi-X helps U.S. employers define and recruit cloud and DevOps roles locally or alongside India-based teams. We clarify location, collaboration hours, technical ownership and required platform experience. Distributed hiring should include explicit communication and incident-handling arrangements so the engineers can work effectively within your existing organization." },
     ],
     cta: { heading: "Tell Us What You're Running", text: "Share your platform, stack and role responsibilities. We will help you find cloud and DevOps talent with relevant production experience.", button: "Hire cloud & DevOps talent" },
-    related: ["service-cloud-devops", "talent-cyber", "talent-software", "talent-erp", "talent-data-engineering", "talent-ai-ml", "service-automation-testing"],
-    relatedPosts: ["how-to-choose-it-staffing-agency-usa", "precision-hiring-future-of-recruitment"],
+    related: ["service-cloud-devops", "talent-cloud-migration", "talent-devsecops", "talent-cyber", "talent-software", "talent-erp", "talent-data-engineering", "talent-ai-ml", "service-automation-testing"],
+    relatedPosts: ["how-to-hire-devops-and-cloud-engineers", "how-to-build-a-cloud-migration-team", "how-to-choose-it-staffing-agency-usa", "precision-hiring-future-of-recruitment"],
     service: { serviceType: "Cloud and DevOps talent recruitment", areaServed: ["United States", "India"] },
-    updated: "2026-11-30",
+    updated: "2026-12-03",
   },
   {
     id: "service-erp-sap",
@@ -309,6 +310,7 @@ export const CLOUD_ERP_PAGES: ContentPage[] = [
             ["Go-live and hypercare", "Cutover execution, issue resolution and stable initial operation.", "Cutover leads, SAP Basis administrators, testing and support consultants."],
             ["Run and improve", "Application support, enhancements and continuing process ownership.", "Permanent SAP team members and application management support consultants."],
           ]),
+          paragraphs("Read: [how to staff an SAP S/4HANA migration](/blog/sap-s4hana-migration-staffing-guide), with the roles, team size and hiring model for each phase."),
         ],
       },
       {
@@ -321,7 +323,7 @@ export const CLOUD_ERP_PAGES: ContentPage[] = [
             ["Data and reporting", "SAP data migration specialists, BW consultants and SAP Analytics Cloud professionals."],
             ["Architecture and leadership", "SAP solution architects, ERP program managers, transformation leaders and SAP practice heads."],
           ]),
-          paragraphs("For role responsibilities, module coverage and evaluation criteria, explore [ERP & SAP talent](/talent/erp-sap-talent). Reporting work that extends beyond SAP may also need [data and analytics talent](/talent/data-analytics-talent)."),
+          paragraphs("For role responsibilities, module coverage and evaluation criteria, explore [ERP & SAP talent](/talent/erp-sap-talent). Reporting work that extends beyond SAP may also need [data and analytics talent](/talent/data-analytics-talent).", "Our guide to [hiring SAP consultants](/blog/how-to-hire-sap-consultants) covers screening, interview questions and rates. For data loads and reconciliation, see [SAP S/4HANA data migration specialists](/talent/sap-s4hana-data-migration-specialists)."),
         ],
       },
       {
@@ -383,10 +385,10 @@ export const CLOUD_ERP_PAGES: ContentPage[] = [
       { question: "Does TalentiFi-X provide SAP staffing in India and the USA?", answer: "Yes. TalentiFi-X supports ERP and SAP staffing in India and the USA, including onsite, offshore and GCC-based requirements. The search is shaped around module expertise, business context, location and collaboration needs. Working across countries also requires clear ownership of access, testing, issue escalation and post-go-live support." },
     ],
     cta: { heading: "Tell Us Where Your ERP Program Stands", text: "Share your modules, project stage and timeline. Let's identify the SAP and ERP consultants your next phase needs.", button: "Hire SAP & ERP consultants" },
-    related: ["talent-erp", "service-cloud-devops", "talent-data", "talent-cloud", "talent-cyber", "solution-contract"],
-    relatedPosts: ["contract-staffing-india-guide", "how-to-choose-it-staffing-agency-usa", "india-gcc-talent-capability-challenge"],
+    related: ["talent-erp", "talent-sap-data-migration", "service-cloud-devops", "talent-data", "talent-cloud", "talent-cyber", "solution-contract"],
+    relatedPosts: ["sap-s4hana-migration-staffing-guide", "how-to-hire-sap-consultants", "contract-staffing-india-guide", "how-to-choose-it-staffing-agency-usa", "india-gcc-talent-capability-challenge"],
     service: { serviceType: "ERP and SAP staffing", areaServed: ["United States", "India"] },
-    updated: "2026-11-30",
+    updated: "2026-12-03",
   },
   {
     id: "talent-erp",
@@ -466,7 +468,7 @@ export const CLOUD_ERP_PAGES: ContentPage[] = [
             ["Brownfield conversion", "Converting an existing SAP ERP environment, with compatibility, data and custom-code work.", "SAP Basis, technical consultants, ABAP developers and functional specialists for required changes."],
             ["Selective data transition", "Moving selected data and processes into a target environment under a defined transition plan.", "Data migration and integration specialists, functional leads and architecture expertise."],
           ]),
-          paragraphs("Brownfield does not mean that all configuration and custom code can remain unchanged. Establish the actual remediation, testing and business change requirements before selecting consultants. A migration team needs expertise in its specific transition approach and target environment."),
+          paragraphs("Brownfield does not mean that all configuration and custom code can remain unchanged. Establish the actual remediation, testing and business change requirements before selecting consultants. A migration team needs expertise in its specific transition approach and target environment.", "Our [S/4HANA migration staffing guide](/blog/sap-s4hana-migration-staffing-guide) maps these roles to each program phase. For data extraction, cleansing, loads and reconciliation, see [SAP data migration specialists](/talent/sap-s4hana-data-migration-specialists)."),
         ],
       },
       {
@@ -538,9 +540,9 @@ export const CLOUD_ERP_PAGES: ContentPage[] = [
       { question: "Does TalentiFi-X hire SAP professionals in the USA and India?", answer: "Yes. TalentiFi-X supports SAP and ERP recruitment in the USA and India for functional, technical and leadership positions. Hiring can include onsite, distributed and GCC-based roles. Share the modules, business context, delivery stage and collaboration requirements so the search reflects both the technical need and the team's working arrangements." },
     ],
     cta: { heading: "Tell Us Which Processes Are Changing", text: "Share your modules, program stage and role requirements. Let's find SAP and ERP talent with the experience your business needs.", button: "Hire SAP & ERP talent" },
-    related: ["service-erp-sap", "talent-data", "talent-cloud", "talent-cyber", "talent-software", "service-cloud-devops", "solution-contract"],
-    relatedPosts: ["contract-staffing-india-guide", "what-signal-looks-like-senior-finance-hiring-india", "india-gcc-talent-capability-challenge"],
+    related: ["service-erp-sap", "talent-sap-data-migration", "talent-data", "talent-cloud", "talent-cyber", "talent-software", "service-cloud-devops", "solution-contract"],
+    relatedPosts: ["how-to-hire-sap-consultants", "sap-s4hana-migration-staffing-guide", "contract-staffing-india-guide", "what-signal-looks-like-senior-finance-hiring-india", "india-gcc-talent-capability-challenge"],
     service: { serviceType: "ERP and SAP talent recruitment", areaServed: ["United States", "India"] },
-    updated: "2026-11-30",
+    updated: "2026-12-03",
   },
 ];
