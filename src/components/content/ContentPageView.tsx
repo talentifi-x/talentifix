@@ -402,8 +402,10 @@ export function ContentPageView({ page, posts }: { page: ContentPage; posts: Rec
             <h2 className="font-notch font-bold text-dark text-[20px]">Sources</h2>
             <ol className="mt-4 grid grid-cols-1 gap-x-10 gap-y-1 md:grid-cols-2 list-decimal pl-5 text-dark/70 text-[14px] leading-relaxed">
               {page.sources.map((source) => (
-                <li key={source.url}>
-                  <a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-block py-2.5 text-primary underline underline-offset-2 decoration-primary/40 hover:decoration-primary">
+                <li key={source.url} className="py-2.5">
+                  {/* Inline, not inline-block: an inline-block puts the list number on the
+                      title's last line when it wraps. The inline padding keeps the tap area. */}
+                  <a href={source.url} target="_blank" rel="noopener noreferrer" className="py-2.5 text-primary underline underline-offset-2 decoration-primary/40 hover:decoration-primary">
                     {source.title}
                   </a>
                   , {source.publisher}

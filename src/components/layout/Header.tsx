@@ -57,9 +57,12 @@ export function Header({ menu }: { menu: SolutionsMenu }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSolutionsOpen, setIsSolutionsOpen] = useState(false);
   const [isMobileSolutionsOpen, setIsMobileSolutionsOpen] = useState(false);
+  // `columns` applies only to the desktop panel. Talent links run down two
+  // columns so the panel stays inside a 1024x576 window: the header is sticky,
+  // so links below the window edge could not be scrolled to.
   const menuGroups = [
-    { title: "Staffing services", links: [...menu.services, ALL_SOLUTIONS] },
-    { title: "Technology expertise", links: menu.talent },
+    { title: "Staffing services", links: [...menu.services, ALL_SOLUTIONS], columns: 1 },
+    { title: "Technology expertise", links: menu.talent, columns: 2 },
   ];
   const headerRef = useRef<HTMLDivElement>(null);
   const solutionsRef = useRef<HTMLDivElement>(null);
@@ -197,14 +200,19 @@ export function Header({ menu }: { menu: SolutionsMenu }) {
                 <ChevronDown className={`size-4 transition-transform ${isSolutionsOpen ? "rotate-180" : ""}`} aria-hidden="true" />
               </button>
               {isSolutionsOpen && (
-                // Two columns, centred under the trigger so the panel stays inside a 1024px window.
-                <div id="specialist-navigation" className="absolute left-1/2 top-full grid w-[560px] -translate-x-1/2 grid-cols-2 gap-x-4 rounded-xl border border-gray-200 bg-white p-4 shadow-xl whitespace-normal">
+                // Three columns (services, then talent in two). Shifted right of centre (-38%, not -50%) so it stays inside a 1024px window.
+                <div id="specialist-navigation" className="absolute left-1/2 top-full grid w-[800px] -translate-x-[38%] grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-x-4 rounded-xl border border-gray-200 bg-white p-4 shadow-xl whitespace-normal">
                   {menuGroups.map((group) => (
                     <div key={group.title} className="flex flex-col">
                       <p className="px-3 pb-2 text-sm font-bold text-primary">{group.title}</p>
-                      {group.links.map((item) => (
-                        <Link key={item.href} href={item.href} onClick={() => setIsSolutionsOpen(false)} className="flex min-h-10 items-center rounded px-3 text-[15px] text-dark hover:bg-grey-accent hover:text-primary focus-visible:bg-grey-accent" aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</Link>
-                      ))}
+                      <div
+                        className={group.columns === 2 ? "grid grid-flow-col gap-x-4" : "flex flex-col"}
+                        style={group.columns === 2 ? { gridTemplateRows: `repeat(${Math.ceil(group.links.length / 2)}, auto)` } : undefined}
+                      >
+                        {group.links.map((item) => (
+                          <Link key={item.href} href={item.href} onClick={() => setIsSolutionsOpen(false)} className="flex min-h-10 items-center rounded px-3 text-[15px] text-dark hover:bg-grey-accent hover:text-primary focus-visible:bg-grey-accent" aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</Link>
+                        ))}
+                      </div>
                     </div>
                   ))}
                 </div>
