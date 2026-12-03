@@ -515,7 +515,7 @@ export const SPECIALIST_TALENT_PAGES: ContentPage[] = [
           {
             type: "paragraphs",
             items: [
-              "When you need a whole team staffed at once, our [cloud and DevOps staffing](/services/cloud-devops-staffing) service can start several roles in parallel.",
+              "When you need a whole team staffed at once, our [cloud and DevOps staffing](/services/cloud-devops-staffing) service can staff the wider team, from cloud architects to DevOps engineers and SREs.",
             ],
           },
         ],
@@ -1069,7 +1069,7 @@ export const SPECIALIST_TALENT_PAGES: ContentPage[] = [
             type: "paragraphs",
             items: [
               "Many companies keep security leadership and risk ownership in the U.S. and build pipeline, container and cloud security engineering in India, close to the platform teams who run the systems. The skills to test are the same in both locations; notice periods and working hours are what change.",
-              "TalentiFi-X has offices in the USA and India, so we can hire both sides of that team and help you plan the overlap between them.",
+              "TalentiFi-X has offices in the USA and India, so we can hire both sides of that team.",
             ],
           },
         ],
