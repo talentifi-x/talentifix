@@ -1,6 +1,6 @@
 import { getAllSanityPosts } from "@/sanity/lib/queries";
 import { CDN_CACHE_CONTROL, SITE_URL, truncateAtSentence } from "@lib/seo";
-import { livePages, type PageKind } from "@data/content";
+import { livePages, type ContentPage } from "@data/content";
 
 /**
  * /llms.txt: a plain-text map of the site for AI assistants (llmstxt.org).
@@ -22,13 +22,16 @@ const PAGES: [path: string, name: string, summary: string][] = [
   ["/contact", "Contact", "Offices in Bengaluru, India, and Houston, Texas."],
 ];
 
+const forEmployers = (page: ContentPage) => page.audience !== "candidates";
+
 /** Live content pages, grouped by section of the site. */
-const CONTENT_SECTIONS: [heading: string, kinds: PageKind[]][] = [
-  ["Technology talent", ["talent"]],
-  ["Services and hiring solutions", ["solution"]],
-  ["Markets", ["market"]],
-  ["Hiring challenges", ["challenge"]],
-  ["Hiring Intelligence", ["hub", "comparison", "guide", "definition"]],
+const CONTENT_SECTIONS: [heading: string, includes: (page: ContentPage) => boolean][] = [
+  ["Technology talent", (page) => page.kind === "talent"],
+  ["Services and hiring solutions", (page) => page.kind === "solution"],
+  ["Markets", (page) => page.kind === "market"],
+  ["Hiring challenges", (page) => page.kind === "challenge"],
+  ["Hiring Intelligence", (page) => forEmployers(page) && ["hub", "comparison", "guide", "definition"].includes(page.kind)],
+  ["Career guides for technology professionals", (page) => page.audience === "candidates"],
 ];
 
 export async function GET() {
@@ -46,8 +49,8 @@ export async function GET() {
     link("/", "Home", "What TalentiFi-X does and who it serves."),
     ...PAGES.map(([path, name, summary]) => link(path, name, summary)),
     "",
-    ...CONTENT_SECTIONS.flatMap(([heading, kinds]) => {
-      const pages = livePages().filter((page) => kinds.includes(page.kind));
+    ...CONTENT_SECTIONS.flatMap(([heading, includes]) => {
+      const pages = livePages().filter(includes);
       return pages.length ? [`## ${heading}`, "", ...pages.map((page) => link(page.path, page.h1, page.summary)), ""] : [];
     }),
     "## Articles",

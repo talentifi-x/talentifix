@@ -4,6 +4,11 @@ import { QA_SERVICE_PAGES } from "./pages/softwareTesting";
 import { NEW_PAGES } from "./pages/newSpecialisms";
 import { CLOUD_ERP_PAGES } from "./pages/cloudErp";
 import { SPECIALIST_TALENT_PAGES } from "./pages/talentSpecialists";
+import { CAREER_HUB_PAGES } from "./pages/careerHub";
+import { CAREER_GUIDES_CLOUD } from "./pages/careerGuidesCloud";
+import { CAREER_GUIDES_DATA } from "./pages/careerGuidesData";
+import { CAREER_GUIDES_SAP } from "./pages/careerGuidesSap";
+import { CAREER_GUIDES_SECURITY_QA } from "./pages/careerGuidesSecurityQa";
 import type { ContentPage, PageKind } from "./types";
 import { validateContentPages } from "./validate";
 
@@ -13,7 +18,10 @@ export type { ContentPage, PageKind } from "./types";
  * Every content page with copy. Pages listed in `catalog.ts` but missing here
  * simply do not exist yet: links to them fall back or disappear.
  */
-export const CONTENT_PAGES: ContentPage[] = [...TALENT_PAGES, ...QA_SERVICE_PAGES, ...NEW_PAGES, ...CLOUD_ERP_PAGES, ...SPECIALIST_TALENT_PAGES];
+export const CONTENT_PAGES: ContentPage[] = [
+  ...TALENT_PAGES, ...QA_SERVICE_PAGES, ...NEW_PAGES, ...CLOUD_ERP_PAGES, ...SPECIALIST_TALENT_PAGES,
+  ...CAREER_HUB_PAGES, ...CAREER_GUIDES_CLOUD, ...CAREER_GUIDES_DATA, ...CAREER_GUIDES_SAP, ...CAREER_GUIDES_SECURITY_QA,
+];
 
 /** Drafts render only for review builds (SHOW_DRAFT_PAGES=1), never in production. */
 const SHOW_DRAFTS = process.env.SHOW_DRAFT_PAGES === "1";

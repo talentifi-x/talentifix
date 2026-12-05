@@ -6,7 +6,7 @@ import { ORG_ID, SITE_URL, WEBSITE_ID, absoluteUrl, buildTitle, jsonLdGraph, pag
 /** Blog posts a content page links to, keyed by slug. */
 export type PostSummary = { slug: string; title: string; introduction?: string };
 
-const ARTICLE_KINDS = new Set<ContentPage["kind"]>(["comparison", "guide", "definition"]);
+const ARTICLE_KINDS = new Set<ContentPage["kind"]>(["comparison", "guide", "definition", "career"]);
 const SERVICE_KINDS = new Set<ContentPage["kind"]>(["talent", "solution", "market"]);
 
 /**

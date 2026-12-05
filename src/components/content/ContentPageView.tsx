@@ -180,7 +180,7 @@ function SectionView({
 
 /**
  * Template for every content page (talent, solutions, markets, hiring
- * challenges, Hiring Intelligence). Fully server-rendered: copy, FAQs, links and
+ * challenges, Hiring Intelligence, career guides). Fully server-rendered: copy, FAQs, links and
  * structured data are in the HTML that search engines and AI assistants read.
  */
 export function ContentPageView({ page, posts }: { page: ContentPage; posts: Record<string, PostSummary> }) {
@@ -192,9 +192,19 @@ export function ContentPageView({ page, posts }: { page: ContentPage; posts: Rec
     ...relatedPosts.map((post) => ({ href: `/blog/${post.slug}`, title: post.title, text: post.introduction, tag: "Article" })),
   ];
   const commercial = COMMERCIAL.has(page.kind);
+  // Candidate pages lead to the talent network and the career guides, not the employer brief.
+  const candidates = page.audience === "candidates";
   const atAGlance = page.atAGlance ?? AT_A_GLANCE;
-  const primaryAction = page.primaryAction ?? { href: "/start-hiring", label: "Start hiring" };
-  const secondaryAction = page.secondaryAction ?? { href: "/contact", label: "Talk to our team" };
+  const primaryAction =
+    page.primaryAction ?? (candidates ? { href: "/join-our-network", label: "Join our talent network" } : { href: "/start-hiring", label: "Start hiring" });
+  const secondaryAction =
+    page.secondaryAction ?? (candidates ? { href: "/career-guides", label: "All career guides" } : { href: "/contact", label: "Talk to our team" });
+  const ctaSecondary =
+    candidates && page.path !== "/career-guides"
+      ? { href: "/career-guides", label: "All career guides" }
+      : candidates
+        ? { href: "/jobs", label: "Jobs at TalentiFi-X" }
+        : { href: "/solutions", label: "All staffing solutions" };
   const sectionIds = page.sections.map((section) => section.id ?? slug(section.heading));
   const { hero, rest } = splitIntro(page.intro);
   const showToc = page.sections.length >= 5;
@@ -449,7 +459,7 @@ export function ContentPageView({ page, posts }: { page: ContentPage; posts: Rec
               )}
               {insights.length > 0 && (
                 <div className={linkLists.length > 0 ? "lg:col-span-8" : ""}>
-                  <h3 className="font-notch font-bold text-dark text-[17px]">Related insights</h3>
+                  <h3 className="font-notch font-bold text-dark text-[17px]">{candidates ? "Related guides" : "Related insights"}</h3>
                   <div className="mt-3">
                     <LinkCards links={insights} columns={linkLists.length > 0 ? 2 : 3} />
                   </div>
@@ -495,15 +505,15 @@ export function ContentPageView({ page, posts }: { page: ContentPage; posts: Rec
             </div>
             <div className="lg:col-span-4 flex flex-col items-start gap-3 lg:items-end">
               <Link
-                href={page.cta.href ?? "/start-hiring"}
+                href={page.cta.href ?? (candidates ? "/join-our-network" : "/start-hiring")}
                 className="inline-flex min-h-12 items-center gap-2 px-6 py-3 bg-white text-primary rounded-sm font-sans font-semibold hover:bg-white/90 transition-colors"
               >
                 {page.cta.button} <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </Link>
-              <Link href="/solutions" className="inline-flex min-h-11 items-center gap-2 text-white font-semibold hover:gap-3 transition-all">
-                All staffing solutions <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <Link href={ctaSecondary.href} className="inline-flex min-h-11 items-center gap-2 text-white font-semibold hover:gap-3 transition-all">
+                {ctaSecondary.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
-              <p className="text-white/75 text-[14px]">We reply within 4 business hours.</p>
+              {!candidates && <p className="text-white/75 text-[14px]">We reply within 4 business hours.</p>}
             </div>
           </div>
         </div>

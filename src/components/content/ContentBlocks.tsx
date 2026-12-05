@@ -356,6 +356,36 @@ export function ContentBlock({ block, posts }: { block: Block; posts: Record<str
         </div>
       );
 
+    case "qa":
+      return (
+        <ol className="grid grid-cols-1 gap-4">
+          {block.items.map((item, i) => (
+            <li
+              key={item.question}
+              className="grid grid-cols-1 gap-3 rounded-2xl border border-gray-200/80 bg-white p-6 sm:p-7 lg:grid-cols-12 lg:gap-10"
+            >
+              <div className="lg:col-span-5">
+                <p className="font-notch font-bold text-primary text-xs tracking-[0.18em]" aria-hidden="true">
+                  Q{i + 1}
+                </p>
+                <h3 className={`${cardTitle} mt-2`}>{item.question}</h3>
+              </div>
+              <div className="lg:col-span-7">
+                <p className="text-dark/75 text-[16px] leading-relaxed">
+                  <RichText text={item.answer} />
+                </p>
+                {item.tip && (
+                  <p className="mt-4 rounded-xl bg-primary/[0.04] px-4 py-3 text-dark/80 text-[14px] leading-relaxed">
+                    <span className="font-semibold text-dark">What a strong answer shows: </span>
+                    <RichText text={item.tip} />
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      );
+
     case "pageLinks": {
       const pages = block.ids.map((id) => visiblePageById(id)).filter((page): page is ContentPage => Boolean(page));
       if (!pages.length) return null;

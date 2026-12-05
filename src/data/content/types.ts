@@ -1,7 +1,7 @@
 /**
  * Content model for the SEO/AEO/GEO page set: talent specialisms, solutions,
- * markets, hiring challenges and Hiring Intelligence (comparisons, guides,
- * definitions). Every page is plain data rendered by one template, so the
+ * markets, hiring challenges, Hiring Intelligence (comparisons, guides,
+ * definitions) and career guides for candidates. Every page is plain data rendered by one template, so the
  * structure, structured data and internal links stay consistent.
  *
  * Copy rules, enforced by `validate.ts` at build time and by
@@ -23,7 +23,9 @@ export type PageKind =
   | "challenge"
   | "comparison"
   | "guide"
-  | "definition";
+  | "definition"
+  /** Career guides for candidates: interview questions and how to enter a role. */
+  | "career";
 
 export interface Card {
   title: string;
@@ -62,7 +64,18 @@ export type Block =
   /** Hub pages: cards for the listed content pages that are live. */
   | { type: "pageLinks"; ids: string[] }
   /** Hub pages: cards for published blog posts, by slug. */
-  | { type: "postLinks"; slugs: string[] };
+  | { type: "postLinks"; slugs: string[] }
+  /**
+   * Interview questions with model answers, numbered across the block. `tip`
+   * says what a strong answer shows; questions render as h3.
+   */
+  | { type: "qa"; items: QaItem[] };
+
+export interface QaItem {
+  question: string;
+  answer: string;
+  tip?: string;
+}
 
 /** A photo in /public, shown with next/image. Alt text describes what it shows. */
 export interface ContentImage {
@@ -112,6 +125,11 @@ export interface ContentPage {
   kind: PageKind;
   path: string;
   /**
+   * Who the page is for. Candidate pages point their actions at the talent
+   * network and career guides instead of the employer hiring flow.
+   */
+  audience?: "candidates";
+  /**
    * Only `live` pages are routed, listed in sitemaps and linked in production.
    * `draft` pages render only when SHOW_DRAFT_PAGES=1 (local review, previews).
    */
@@ -159,6 +177,6 @@ export interface ContentPage {
   term?: string;
   /** Last substantive update, YYYY-MM-DD. Shown on the page and used as dateModified. */
   updated: string;
-  /** First publication, YYYY-MM-DD (articles: comparisons, guides, definitions). */
+  /** First publication, YYYY-MM-DD (articles: comparisons, guides, definitions, career guides). */
   published?: string;
 }

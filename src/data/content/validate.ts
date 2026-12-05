@@ -75,6 +75,7 @@ const MIN_WORDS: Record<ContentPage["kind"], number> = {
   challenge: 1000,
   comparison: 1000,
   guide: 1000,
+  career: 1200,
 };
 
 type Field = { where: string; text: string; links: boolean };
@@ -99,6 +100,8 @@ function blockStrings(block: Section["blocks"][number]): string[] {
       return [block.caption ?? "", ...block.head, ...block.rows.flat()];
     case "callout":
       return [block.title ?? "", block.text];
+    case "qa":
+      return block.items.flatMap((item) => [item.question, item.answer, item.tip ?? ""]);
     case "pageLinks":
     case "postLinks":
       return [];
@@ -204,6 +207,7 @@ export function validateContentPages(pages: ContentPage[]): { errors: string[]; 
     if (page.published && !DATE.test(page.published)) err(`published "${page.published}" is not YYYY-MM-DD`);
     if (["talent", "solution", "market"].includes(page.kind) && !page.service) err("commercial page needs `service`");
     if (page.kind === "definition" && !page.term) err("definition page needs `term`");
+    if (page.kind === "career" && page.audience !== "candidates") err('career page needs audience "candidates"');
     if (page.kind !== "hub" && page.sections.length < 3) err(`only ${page.sections.length} sections`);
     if (page.kind !== "hub" && page.intro.length === 0) err("intro is empty");
 
@@ -237,6 +241,15 @@ export function validateContentPages(pages: ContentPage[]): { errors: string[]; 
           block.rows.forEach((row, i) => {
             if (row.length !== block.head.length) err(`table in "${section.heading}": row ${i + 1} has ${row.length} cells, head has ${block.head.length}`);
           });
+        }
+        if (block.type === "qa") {
+          if (block.items.length < 3) err(`qa block in "${section.heading}" has ${block.items.length} questions (min 3)`);
+          const asked = new Set<string>();
+          for (const item of block.items) {
+            const key = item.question.trim().toLowerCase();
+            if (asked.has(key)) err(`repeated interview question "${item.question}"`);
+            asked.add(key);
+          }
         }
         if (block.type === "pageLinks")
           block.ids.forEach((id) => catalog.has(id) || err(`pageLinks id "${id}" is not in catalog.ts`));

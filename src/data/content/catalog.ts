@@ -31,6 +31,7 @@ export const CATALOG: CatalogEntry[] = [
   { id: "hub-challenges", kind: "hub", path: "/hiring-challenges", navLabel: "Hiring challenges" },
   { id: "hub-intelligence", kind: "hub", path: "/hiring-intelligence", navLabel: "Hiring Intelligence" },
   { id: "hub-compare", kind: "hub", path: "/hiring-intelligence/compare", navLabel: "Comparisons", parent: "hub-intelligence" },
+  { id: "hub-careers", kind: "hub", path: "/career-guides", navLabel: "Career guides" },
 
   // Talent specialisms
   { id: "talent-ai-ml", kind: "talent", path: "/talent/ai-machine-learning-talent", navLabel: "AI & Machine Learning", parent: "hub-talent" },
@@ -94,6 +95,28 @@ export const CATALOG: CatalogEntry[] = [
   { id: "define-quality-of-hire", kind: "definition", path: "/hiring-intelligence/what-is-quality-of-hire", navLabel: "What Is Quality of Hire?", parent: "hub-intelligence" },
   { id: "define-ai-staffing-agency", kind: "definition", path: "/hiring-intelligence/what-is-an-ai-staffing-agency", navLabel: "What Is an AI Staffing Agency?", parent: "hub-intelligence" },
   { id: "define-fde", kind: "definition", path: "/hiring-intelligence/what-is-a-forward-deployed-engineer", navLabel: "What Is a Forward Deployed Engineer?", parent: "hub-intelligence" },
+
+  // Career guides for candidates: interview questions and how to enter a role
+  { id: "career-devops-interview", kind: "career", path: "/career-guides/devops-engineer-interview-questions", navLabel: "DevOps Engineer Interview Questions", parent: "hub-careers" },
+  { id: "career-kubernetes-interview", kind: "career", path: "/career-guides/kubernetes-interview-questions", navLabel: "Kubernetes Interview Questions", parent: "hub-careers" },
+  { id: "career-aws-interview", kind: "career", path: "/career-guides/aws-cloud-engineer-interview-questions", navLabel: "AWS Cloud Engineer Interview Questions", parent: "hub-careers" },
+  { id: "career-become-devops", kind: "career", path: "/career-guides/how-to-become-a-devops-engineer", navLabel: "How to Become a DevOps Engineer", parent: "hub-careers" },
+  { id: "career-become-cloud", kind: "career", path: "/career-guides/how-to-become-a-cloud-engineer", navLabel: "How to Become a Cloud Engineer", parent: "hub-careers" },
+  { id: "career-data-engineer-interview", kind: "career", path: "/career-guides/data-engineer-interview-questions", navLabel: "Data Engineer Interview Questions", parent: "hub-careers" },
+  { id: "career-ml-engineer-interview", kind: "career", path: "/career-guides/machine-learning-engineer-interview-questions", navLabel: "Machine Learning Engineer Interview Questions", parent: "hub-careers" },
+  { id: "career-mlops-interview", kind: "career", path: "/career-guides/mlops-engineer-interview-questions", navLabel: "MLOps Engineer Interview Questions", parent: "hub-careers" },
+  { id: "career-become-data-engineer", kind: "career", path: "/career-guides/how-to-become-a-data-engineer", navLabel: "How to Become a Data Engineer", parent: "hub-careers" },
+  { id: "career-become-ml-engineer", kind: "career", path: "/career-guides/how-to-become-a-machine-learning-engineer", navLabel: "How to Become a Machine Learning Engineer", parent: "hub-careers" },
+  { id: "career-sap-fico-interview", kind: "career", path: "/career-guides/sap-fico-interview-questions", navLabel: "SAP FICO Interview Questions", parent: "hub-careers" },
+  { id: "career-sap-abap-interview", kind: "career", path: "/career-guides/sap-abap-interview-questions", navLabel: "SAP ABAP Interview Questions", parent: "hub-careers" },
+  { id: "career-sap-s4hana-interview", kind: "career", path: "/career-guides/sap-s4hana-interview-questions", navLabel: "SAP S/4HANA Interview Questions", parent: "hub-careers" },
+  { id: "career-become-sap-fico", kind: "career", path: "/career-guides/how-to-become-an-sap-fico-consultant", navLabel: "How to Become an SAP FICO Consultant", parent: "hub-careers" },
+  { id: "career-become-sap-abap", kind: "career", path: "/career-guides/how-to-become-an-sap-abap-developer", navLabel: "How to Become an SAP ABAP Developer", parent: "hub-careers" },
+  { id: "career-cybersecurity-interview", kind: "career", path: "/career-guides/cybersecurity-analyst-interview-questions", navLabel: "Cybersecurity Analyst Interview Questions", parent: "hub-careers" },
+  { id: "career-qa-automation-interview", kind: "career", path: "/career-guides/qa-automation-interview-questions", navLabel: "QA Automation Interview Questions", parent: "hub-careers" },
+  { id: "career-genai-interview", kind: "career", path: "/career-guides/generative-ai-engineer-interview-questions", navLabel: "Generative AI Engineer Interview Questions", parent: "hub-careers" },
+  { id: "career-become-cybersecurity", kind: "career", path: "/career-guides/how-to-become-a-cybersecurity-analyst", navLabel: "How to Become a Cybersecurity Analyst", parent: "hub-careers" },
+  { id: "career-become-qa-automation", kind: "career", path: "/career-guides/how-to-become-a-qa-automation-engineer", navLabel: "How to Become a QA Automation Engineer", parent: "hub-careers" },
 ];
 
 /** Site routes outside the content set that copy may link to. */

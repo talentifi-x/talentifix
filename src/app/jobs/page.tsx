@@ -112,6 +112,20 @@ export default async function JobsPage() {
               </div>
             </Link>
           ))}
+
+          {/* Interview preparation for candidates who are not applying to a TalentiFi-X role. */}
+          <aside className="flex flex-col gap-4 rounded-[10px] border border-primary/15 bg-primary/[0.03] p-6 md:flex-row md:items-center md:justify-between md:p-8">
+            <p className="text-dark/75 font-sans text-base leading-relaxed">
+              <span className="font-semibold text-dark">Preparing for a technical interview?</span> Read our interview questions and
+              career path guides for cloud, data, AI, SAP, cybersecurity and QA roles.
+            </p>
+            <Link
+              href="/career-guides"
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 text-primary font-semibold hover:gap-3 transition-all"
+            >
+              Career guides <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </aside>
         </div>
       </section>
     </div>

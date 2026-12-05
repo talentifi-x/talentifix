@@ -28,6 +28,7 @@ export default function JoinOurNetworkPage() {
         items={[
           { question: "Who should join the talent network?", answer: <>This registration form is for professionals exploring AI, machine learning, data science and cybersecurity opportunities in India. Share your experience, technical skills, preferred working arrangement and availability so your profile describes the work you want to do.</> },
           { question: "What should I prepare before registering?", answer: <>Have your contact details, location, skills, experience and work preferences ready. Upload a CV in PDF, DOC or DOCX format, no larger than 5 MB. You can also share a LinkedIn profile or relevant project links. Read the <Link href="/privacy-policy">privacy policy</Link> and the consent statement before submitting.</> },
+          { question: "How can I prepare for technical interviews?", answer: <>Our <Link href="/career-guides">career guides</Link> collect common interview questions with model answers for cloud, DevOps, data, AI, SAP, cybersecurity and QA roles, plus the skills and projects that lead into each role.</> },
           { question: "Does joining the network apply me to a specific job?", answer: <>Registration shares your profile for recruitment consideration; it is not an application to a named vacancy or a guarantee of an interview. For an advertised position, check the requirements on the <Link href="/jobs">open roles page</Link> and use that position’s application instructions.</> },
         ]}
       />

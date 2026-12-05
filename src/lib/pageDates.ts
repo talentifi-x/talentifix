@@ -5,7 +5,7 @@ export const PAGE_MODIFIED: Readonly<Record<string, string>> = {
   "/about": "2026-11-18",
   "/blog": "2026-11-18",
   "/contact": "2026-11-18",
-  "/join-our-network": "2026-11-18",
+  "/join-our-network": "2026-12-06",
   "/sitemap.html": "2026-11-18",
   "/insights/talentifi-x-gcc-summit-2026": "2026-11-18",
 };

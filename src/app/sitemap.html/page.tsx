@@ -42,17 +42,22 @@ export default async function SitemapHtmlPage() {
       description: "Employers can explore staffing models and the roles covered by each technology specialism. Use these pages to understand the capabilities you need, then share your requirement through Start Hiring. Our service pages cover hiring in India and the USA.",
       links: [
         { href: "/solutions", label: "Staffing solutions and engagement models" },
-        ...livePages().map((page) => ({ href: page.path, label: page.navLabel })),
+        ...livePages()
+          .filter((page) => page.audience !== "candidates")
+          .map((page) => ({ href: page.path, label: page.navLabel })),
         { href: "/start-hiring", label: "Start hiring: share an employer requirement" },
       ],
     },
     {
       id: "careers", title: "Careers and the talent network",
-      description: "Candidates can browse currently listed roles or register their experience and preferences with our talent network. Each vacancy has its own responsibilities, requirements and application instructions. Joining the network is separate from applying to a particular advertised job.",
+      description: "Candidates can browse currently listed roles or register their experience and preferences with our talent network. Each vacancy has its own responsibilities, requirements and application instructions. Joining the network is separate from applying to a particular advertised job. Career guides cover common interview questions and the path into each technology role.",
       links: [
         { href: "/jobs", label: "Browse open roles" },
         { href: "/join-our-network", label: "Join the talent network" },
         ...vacancies,
+        ...livePages()
+          .filter((page) => page.audience === "candidates")
+          .map((page) => ({ href: page.path, label: page.navLabel })),
       ],
     },
     {
