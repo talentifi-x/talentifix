@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import {
   ArrowRight,
   ChevronDown,
@@ -67,6 +67,23 @@ export function Header({ menu }: { menu: SolutionsMenu }) {
   const headerRef = useRef<HTMLDivElement>(null);
   const solutionsRef = useRef<HTMLDivElement>(null);
   const solutionsButtonRef = useRef<HTMLButtonElement>(null);
+  const hoverCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Mouse users open the Solutions panel by hovering; touch and keyboard keep the
+  // chevron button. Pointer type is checked so a tap does not open and then toggle shut.
+  const openOnHover = (event: ReactPointerEvent) => {
+    if (event.pointerType !== "mouse") return;
+    if (hoverCloseTimer.current) clearTimeout(hoverCloseTimer.current);
+    setIsSolutionsOpen(true);
+  };
+  const closeOnLeave = (event: ReactPointerEvent) => {
+    if (event.pointerType !== "mouse") return;
+    if (hoverCloseTimer.current) clearTimeout(hoverCloseTimer.current);
+    hoverCloseTimer.current = setTimeout(() => setIsSolutionsOpen(false), 150);
+  };
+  useEffect(() => () => {
+    if (hoverCloseTimer.current) clearTimeout(hoverCloseTimer.current);
+  }, []);
 
   useEffect(() => {
     if (!isSolutionsOpen) return;
@@ -102,9 +119,11 @@ export function Header({ menu }: { menu: SolutionsMenu }) {
   };
 
   const getLinkClasses = (path: string) => {
+    // Every link has the same 2px bottom border (transparent unless active), so
+    // the active underline does not lift its label out of line with the others.
     return isActive(path)
-      ? "text-primary font-bold border-b-2 border-secondary pb-1"
-      : "text-dark hover:text-primary transition-colors font-medium";
+      ? "border-y-2 border-t-transparent border-b-secondary py-1 text-primary font-bold"
+      : "border-y-2 border-transparent py-1 text-dark hover:text-primary transition-colors font-medium";
   };
 
   const getMobileLinkClasses = (path: string) => {
@@ -190,7 +209,7 @@ export function Header({ menu }: { menu: SolutionsMenu }) {
             <Link href="/" className={getLinkClasses("/")}>
               Home
             </Link>
-            <div ref={solutionsRef} className="relative flex items-center" onBlur={(event) => {
+            <div ref={solutionsRef} className="relative flex items-center" onPointerEnter={openOnHover} onPointerLeave={closeOnLeave} onBlur={(event) => {
               if (!event.currentTarget.contains(event.relatedTarget)) setIsSolutionsOpen(false);
             }}>
               <Link href="/solutions" className={getLinkClasses("/solutions")} onClick={() => setIsSolutionsOpen(false)}>
@@ -229,13 +248,6 @@ export function Header({ menu }: { menu: SolutionsMenu }) {
             </Link>
             <Link href="/media" className={getLinkClasses("/media")}>
               Media
-            </Link>
-            <Link
-              href="/services/software-testing-qa"
-              className={getLinkClasses("/services/software-testing-qa")}
-              aria-current={isActive("/services/software-testing-qa") ? "page" : undefined}
-            >
-              Beyond Staffing
             </Link>
           </div>
 
@@ -332,14 +344,6 @@ export function Header({ menu }: { menu: SolutionsMenu }) {
                 onClick={closeMobileMenu}
               >
                 Media
-              </Link>
-              <Link
-                href="/services/software-testing-qa"
-                className={getMobileLinkClasses("/services/software-testing-qa")}
-                aria-current={isActive("/services/software-testing-qa") ? "page" : undefined}
-                onClick={closeMobileMenu}
-              >
-                Beyond Staffing
               </Link>
               <Link
                 href="/start-hiring"
