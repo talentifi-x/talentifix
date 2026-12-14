@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { readableDate } from "@lib/pageDates";
 import { notFound } from "next/navigation";
@@ -12,7 +13,6 @@ import {
   CalendarClock,
 } from "lucide-react";
 import {
-  getAllSanityJobSlugs,
   getSanityJobBySlug,
   type JobSalary,
   type SanityJobFull,
@@ -33,18 +33,9 @@ import {
 } from "@lib/seo";
 import { Breadcrumbs } from "@components/seo/Breadcrumbs";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 type Params = { slug: string };
-
-export async function generateStaticParams() {
-  try {
-    const slugs = await getAllSanityJobSlugs();
-    return slugs.filter((s) => !!s.slug).map((s) => ({ slug: s.slug }));
-  } catch {
-    return [];
-  }
-}
 
 export async function generateMetadata({
   params,
@@ -52,9 +43,8 @@ export async function generateMetadata({
   params: Promise<Params>;
 }) {
   const { slug } = await params;
-  // Errors are not caught: a Sanity outage must not be cached as "Role Not Found".
   const job = await getSanityJobBySlug(slug);
-  if (!job || job.isOpen === false) {
+  if (!job) {
     return { title: "Role Not Found", robots: { index: false, follow: true } };
   }
   // buildTitle appends the brand only when it fits, so "Careers" is used as the
@@ -180,14 +170,12 @@ function buildJobSchema(job: SanityJobFull, slug: string) {
 export default async function JobPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
 
-  // A fetch error is left to throw: with ISR the last good copy stays online,
-  // whereas swallowing it would cache a 404 for a live role.
   const job = await getSanityJobBySlug(slug);
-
-  // Closed roles 404 so Google drops their JobPosting (see getAllSanityJobSlugs).
-  if (!job || job.isOpen === false) notFound();
+  if (!job) notFound();
 
   const applyEmail = job.applyEmail ?? "careers@talentifi-x.com";
+  const applySubject = job.applySubject ?? `Application: ${job.title}`;
+  const showHiringCreative = job.slug === "business-development-manager-india";
   const salary = usableSalary(job.salary);
 
   return (
@@ -272,10 +260,24 @@ export default async function JobPage({ params }: { params: Promise<Params> }) {
       {/* Body */}
       <section className="w-full px-site pb-20">
         <div className="max-w-site mx-auto flex flex-col gap-14">
-          {job.aboutRole && (
-            <Block title="About the Role">
-              <Paragraphs text={job.aboutRole} />
-            </Block>
+          {(job.aboutRole || showHiringCreative) && (
+            <div className={showHiringCreative ? "grid items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]" : undefined}>
+              {job.aboutRole && (
+                <Block title="About the Role">
+                  <Paragraphs text={job.aboutRole} />
+                </Block>
+              )}
+              {showHiringCreative && (
+                <Image
+                  src="/jobs/business-development-manager-india/business-development-manager-hiring.webp"
+                  alt="TalentiFi-X hiring announcement for the hybrid Business Development Manager role in Bengaluru or Hyderabad, India"
+                  width={1080}
+                  height={1350}
+                  sizes="(min-width: 768px) 368px, calc(100vw - 40px)"
+                  className="h-auto w-full max-w-[23rem] rounded-lg"
+                />
+              )}
+            </div>
           )}
 
           {job.responsibilities && job.responsibilities.length > 0 && (
@@ -313,13 +315,17 @@ export default async function JobPage({ params }: { params: Promise<Params> }) {
 
           {/* Apply footer */}
           <Block title="How do I apply for this role?">
-            <p className="text-dark/70 font-sans text-lg leading-relaxed">
-              Use the application button below or email your updated CV and a
-              brief note on why this role is the right fit for you to the address
-              shown here.
-            </p>
+            {job.applyInstructions ? (
+              <Paragraphs text={job.applyInstructions} />
+            ) : (
+              <p className="text-dark/70 font-sans text-lg leading-relaxed">
+                Use the application button below or email your updated CV and a
+                brief note on why this role is the right fit for you to the address
+                shown here.
+              </p>
+            )}
             <a
-              href={`mailto:${applyEmail}?subject=${encodeURIComponent(`Application: ${job.title}`)}`}
+              href={`mailto:${applyEmail}?subject=${encodeURIComponent(applySubject)}`}
               className="inline-flex min-h-11 items-center gap-2 text-primary font-bold font-notch text-base mt-2"
             >
               <Mail className="w-5 h-5" />

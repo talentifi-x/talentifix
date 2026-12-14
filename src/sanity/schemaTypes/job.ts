@@ -62,6 +62,19 @@ export const jobType = defineType({
       initialValue: "careers@talentifi-x.com",
     }),
     defineField({
+      name: "applySubject",
+      title: "Application Email Subject",
+      type: "string",
+      description: "Optional subject line applicants should use when applying by email.",
+    }),
+    defineField({
+      name: "applyInstructions",
+      title: "Application Instructions",
+      type: "text",
+      rows: 3,
+      description: "Optional role-specific instructions shown with the email link and application form.",
+    }),
+    defineField({
       name: "publishedAt",
       title: "Published At",
       type: "datetime",
@@ -72,7 +85,7 @@ export const jobType = defineType({
       title: "Applications Close",
       type: "datetime",
       description:
-        "Optional. Only set this if the role has a real closing date: it is shown on the job page and sent to Google Jobs, which drops the listing after that date. Leave blank for roles open until filled.",
+        "Optional. Set the exact time applications close. The website hides the role at that time and includes the closing time in Google Jobs structured data. Leave blank for roles open until filled.",
     }),
     defineField({
       name: "salary",

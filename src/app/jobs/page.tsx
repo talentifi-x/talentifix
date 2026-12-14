@@ -12,17 +12,15 @@ export const metadata: Metadata = pageMetadata({
   image: pageShareImage("/jobs", "Careers at TalentiFi-X: open roles at our Bengaluru office"),
 });
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function JobsPage() {
-  let jobs: SanityJob[] = [];
+  let openJobs: SanityJob[] = [];
   try {
-    jobs = await getAllSanityJobs();
+    openJobs = await getAllSanityJobs(true);
   } catch {
     // Sanity unreachable
   }
-
-  const openJobs = jobs.filter((j) => j.isOpen !== false);
 
   return (
     <div className="w-full bg-white min-h-screen">

@@ -34,7 +34,7 @@ export const MAX_TITLE_HARD_LENGTH = 70;
 export const MAX_DESCRIPTION_LENGTH = 155;
 
 /**
- * For machine-read files built from the CMS (/sitemap.xml, /llms.txt): Vercel's
+ * For machine-read files built from the CMS (/llms.txt): Vercel's
  * CDN keeps a copy for 15 minutes, then serves it stale while one request
  * rebuilds it, so a publish appears within about 15 minutes.
  */
@@ -467,15 +467,16 @@ export function toJobLocation(location?: string) {
   const region =
     placeParts.length > 1 ? placeParts[placeParts.length - 1] : undefined;
 
-  return {
+  const places = locality.split(/\s+\/\s+/).map((city) => ({
     "@type": "Place",
     address: {
       "@type": "PostalAddress",
-      addressLocality: locality,
-      ...(region && region !== locality ? { addressRegion: region } : {}),
+      addressLocality: city,
+      ...(region && region !== city ? { addressRegion: region } : {}),
       addressCountry: country ?? DEFAULT_COUNTRY,
     },
-  };
+  }));
+  return places.length === 1 ? places[0] : places;
 }
 
 /** Google expects TELECOMMUTE to be declared explicitly for remote roles. */

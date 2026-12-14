@@ -7,6 +7,7 @@ import React from "react";
 import { ToastProvider } from "@providers/toast";
 import { JsonLd } from "@components/seo/JsonLd";
 import { SITE_URL, jsonLdGraph, organizationNode, websiteNode } from "@lib/seo";
+import { isLocalJobPreview } from "@lib/localJobPreview";
 // react-international-phone/style.css is imported by the three forms that use the
 // phone field, so it no longer loads on every page.
 import "@styles/global.css";
@@ -72,6 +73,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const analyticsEnabled = !isLocalJobPreview();
   return (
     <html lang="en" className={stackSansNotch.variable}>
       <body className={inter.className}>
@@ -88,19 +90,23 @@ export default async function RootLayout({
           preconnects to Google were removed with this change, since nothing
           on the critical path uses those origins any more.
         */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-VDENLSNNWP"
-          strategy="lazyOnload"
-        />
-        <Script id="google-analytics" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-VDENLSNNWP');
-          `}
-        </Script>
-        {process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID && (
+        {analyticsEnabled && (
+          <>
+            <Script
+              src="https://www.googletagmanager.com/gtag/js?id=G-VDENLSNNWP"
+              strategy="lazyOnload"
+            />
+            <Script id="google-analytics" strategy="lazyOnload">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', 'G-VDENLSNNWP');
+              `}
+            </Script>
+          </>
+        )}
+        {analyticsEnabled && process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID && (
           <Script id="microsoft-clarity" strategy="lazyOnload">
             {`
               (function(c,l,a,r,i,t,y){

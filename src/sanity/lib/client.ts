@@ -2,8 +2,7 @@ import { createClient } from "next-sanity";
 
 import { apiVersion, dataset, projectId } from "../env";
 
-// Reads published content only, so no token is required; the write-scoped
-// SANITY_API_TOKEN stays confined to the upload scripts in scripts/.
+// Public reads always use the published perspective and need no token.
 //
 // useCdn is off so titles, descriptions and the sitemap are read fresh: Sanity's
 // CDN can serve a stale copy for a while after publishing, and that copy would
@@ -14,6 +13,7 @@ export const client = createClient({
   projectId,
   dataset,
   apiVersion,
+  perspective: "published",
   useCdn: false,
   stega: false,
 });
