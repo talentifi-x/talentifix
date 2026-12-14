@@ -7,8 +7,8 @@ import { livePages, type ContentPage } from "@data/content";
  * Optional - Google says it does not use it - but it is cheap, and it is built
  * from the same CMS data as the sitemap so it never goes stale.
  *
- * Rendered per request and cached by Vercel's CDN, like /sitemap.xml: see the
- * note there on why `revalidate` is not used.
+ * Rendered per request and cached by Vercel's CDN. Careers links to the jobs
+ * index, which filters current openings on each request.
  */
 export const dynamic = "force-dynamic";
 

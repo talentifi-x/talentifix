@@ -17,8 +17,6 @@ export const metadata: Metadata = pageMetadata({
   path: "/sitemap.html",
 });
 
-export const revalidate = 60;
-
 export default async function SitemapHtmlPage() {
   let articles: { href: string; label: string }[] = [];
   try {
@@ -31,7 +29,7 @@ export default async function SitemapHtmlPage() {
   let vacancies: { href: string; label: string }[] = [];
   try {
     const jobs = await getAllSanityJobs();
-    vacancies = jobs.filter((job) => job.slug && job.isOpen !== false).map((job) => ({ href: `/jobs/${job.slug}`, label: job.title }));
+    vacancies = jobs.filter((job) => job.slug).map((job) => ({ href: `/jobs/${job.slug}`, label: job.title }));
   } catch {
     // The careers index remains available when the CMS cannot be reached.
   }

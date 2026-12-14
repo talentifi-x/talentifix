@@ -4,13 +4,11 @@ import {
 } from "@/sanity/lib/queries";
 import { blogPosts } from "@data/blogData";
 import { livePages } from "@data/content";
-import { CDN_CACHE_CONTROL, SITE_URL } from "@lib/seo";
+import { SITE_URL } from "@lib/seo";
 import { PAGE_MODIFIED } from "@lib/pageDates";
 
 /**
- * Rendered per request and cached by Vercel's CDN for 15 minutes (see
- * CDN_CACHE_CONTROL), so posts published in Sanity reach the sitemap without a
- * deploy.
+ * Rendered per request so expired job URLs also leave the sitemap at the cutoff.
  *
  * Neither ISR route works here. A metadata `sitemap.ts` with `revalidate` was
  * published as a static file (6 Oct 2026). This route handler with
@@ -107,7 +105,7 @@ export async function GET() {
   return new Response(xml, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": CDN_CACHE_CONTROL,
+      "Cache-Control": "no-store",
     },
   });
 }

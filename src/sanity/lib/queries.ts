@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { isLocalJobPreview } from "@lib/localJobPreview";
 import { client } from "./client";
 
 export interface SanityPost {
@@ -124,16 +126,17 @@ export interface SanityJob {
   title: string;
   slug: string;
   badge?: string;
-  isOpen?: boolean;
   location?: string;
   employmentType?: string;
   experience?: string;
   department?: string;
-  applyEmail?: string;
   publishedAt?: string;
 }
 
 export interface SanityJobFull extends SanityJob {
+  applyEmail?: string;
+  applySubject?: string;
+  applyInstructions?: string;
   aboutRole?: string;
   responsibilities?: string[];
   requirements?: string[];
@@ -142,7 +145,6 @@ export interface SanityJobFull extends SanityJob {
   whyJoinPoints?: string[];
   metaTitle?: string;
   metaDescription?: string;
-  updatedAt?: string;
   /** Real closing date only; never inferred. */
   validThrough?: string;
   salary?: JobSalary;
@@ -156,32 +158,33 @@ export interface JobSalary {
   unit?: string;
 }
 
-export async function getAllSanityJobs(): Promise<SanityJob[]> {
-  return client.fetch(
-    `*[_type == "job"] | order(publishedAt desc) {
+// Compare at request time. A missing closing date keeps an open role visible.
+const OPEN_JOB = `_type == "job" && isOpen != false &&
+  coalesce(dateTime(validThrough) > dateTime($now), true)`;
+
+function jobClient(preview: boolean) {
+  if (!preview || !isLocalJobPreview()) return client;
+
+  const token = process.env.SANITY_API_TOKEN;
+  if (!token) throw new Error("SANITY_API_TOKEN is required for local job preview");
+  return client.withConfig({ perspective: "drafts", token });
+}
+
+export async function getAllSanityJobs(preview = false): Promise<SanityJob[]> {
+  return jobClient(preview).fetch(
+    `*[${OPEN_JOB}] | order(publishedAt desc) {
       title,
       "slug": slug.current,
       badge,
-      isOpen,
       location,
       employmentType,
       experience,
       department,
-      applyEmail,
       publishedAt
     }`,
+    { now: new Date().toISOString() },
+    { cache: "no-store" },
   );
-}
-
-/**
- * Closed roles are left out of the static params and the sitemap, and their
- * page returns 404, so Google drops the JobPosting instead of listing a dead job.
- * `!= false` keeps roles that predate the toggle open.
- */
-const OPEN_JOB = `_type == "job" && isOpen != false`;
-
-export async function getAllSanityJobSlugs(): Promise<{ slug: string }[]> {
-  return client.fetch(`*[${OPEN_JOB}] { "slug": slug.current }`);
 }
 
 /** Slug plus last-modified stamp, for accurate `<lastmod>` in the sitemap. */
@@ -190,23 +193,25 @@ export async function getSanityJobSitemapEntries(): Promise<
 > {
   return client.fetch(
     `*[${OPEN_JOB}] { "slug": slug.current, "updatedAt": _updatedAt }`,
+    { now: new Date().toISOString() },
+    { cache: "no-store" },
   );
 }
 
-export async function getSanityJobBySlug(
-  slug: string,
-): Promise<SanityJobFull | null> {
-  return client.fetch(
-    `*[_type == "job" && slug.current == $slug][0] {
+// Share the lookup and cutoff between the page and its metadata on each request.
+export const getSanityJobBySlug = cache(async (slug: string): Promise<SanityJobFull | null> => {
+  return jobClient(true).fetch(
+    `*[${OPEN_JOB} && slug.current == $slug][0] {
       title,
       "slug": slug.current,
       badge,
-      isOpen,
       location,
       employmentType,
       experience,
       department,
       applyEmail,
+      applySubject,
+      applyInstructions,
       publishedAt,
       aboutRole,
       responsibilities,
@@ -214,12 +219,12 @@ export async function getSanityJobBySlug(
       whoYouAre,
       whyJoinIntro,
       whyJoinPoints,
-      "updatedAt": _updatedAt,
       metaTitle,
       metaDescription,
       validThrough,
       salary
     }`,
-    { slug },
+    { slug, now: new Date().toISOString() },
+    { cache: "no-store" },
   );
-}
+});
