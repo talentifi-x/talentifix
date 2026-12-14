@@ -112,7 +112,7 @@ const devops = {
   slug: "how-to-hire-devops-and-cloud-engineers",
   category: "Tech Hiring",
   tags: ["DevOps hiring", "Cloud engineer hiring", "Technical interviews", "Hiring models"],
-  publishedAt: "2026-12-03T09:30:00.000Z",
+  publishedAt: "2026-12-01T09:00:00.000Z",
   metaTitle: "How to Hire DevOps & Cloud Engineers (2026)",
   metaDescription:
     "How to hire DevOps and cloud engineers: roles explained, skills to test, interview questions, red flags and hiring models for teams in India and the USA.",
@@ -301,7 +301,7 @@ const migration = {
   slug: "how-to-build-a-cloud-migration-team",
   category: "Modern Staffing",
   tags: ["Cloud migration", "Cloud & DevOps staffing", "Team planning", "Contract staffing"],
-  publishedAt: "2026-12-03T09:20:00.000Z",
+  publishedAt: "2026-12-02T09:00:00.000Z",
   metaTitle: "How to Build a Cloud Migration Team (2026)",
   metaDescription:
     "How to build a cloud migration team: the roles you need in each phase, how big the team should be, and when to use contract or permanent hires.",
@@ -484,7 +484,7 @@ const s4hana = {
   slug: "sap-s4hana-migration-staffing-guide",
   category: "Modern Staffing",
   tags: ["SAP S/4HANA", "ERP staffing", "Implementation partners", "Contract staffing"],
-  publishedAt: "2026-12-03T09:00:00.000Z",
+  publishedAt: "2026-12-04T09:00:00.000Z",
   metaTitle: "How to Staff an SAP S/4HANA Migration",
   metaDescription:
     "How to staff an SAP S/4HANA migration: team roles by phase, greenfield vs brownfield, staffing firm vs implementation partner, and contract vs permanent.",
@@ -675,7 +675,7 @@ const sapConsultants = {
   slug: "how-to-hire-sap-consultants",
   category: "Tech Hiring",
   tags: ["SAP consultant hiring", "ERP talent", "Technical interviews", "Hiring models"],
-  publishedAt: "2026-12-03T09:10:00.000Z",
+  publishedAt: "2026-12-03T09:00:00.000Z",
   metaTitle: "How to Hire SAP Consultants: 2026 Guide",
   metaDescription:
     "How to hire SAP consultants: functional vs technical roles, S/4HANA skills, interview questions, red flags and hiring models for India and the USA.",
