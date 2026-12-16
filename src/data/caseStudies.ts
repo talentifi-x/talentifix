@@ -10,10 +10,10 @@ import type { Card, Step } from "./content/types";
 export interface CaseStudy {
   slug: string;
   /** Shown in place of the client's name. */
-  industry: string;
-  /** What we delivered, under the tile. */
+  industry: "Fintech" | "Financial Services" | "Banking";
+  /** What we delivered: card title and page headline. */
   service: string;
-  /** The headline result, beside the industry on tiles and in the page hero. */
+  /** The headline result on cards. */
   result: { figure: string; text: string };
   /** Name used in share images, structured data, the sitemap and llms.txt. */
   name: string;
@@ -24,9 +24,11 @@ export interface CaseStudy {
   /** The result in a sentence or two: the overview, and llms.txt. */
   summary: string;
   atAGlance: { metric: string; figure: string }[];
-  overviewImage: { src: string; alt: string };
-  challenge: { intro: string[]; points: string[]; closing?: string };
-  challengesImage: { src: string; alt: string };
+  /** One short sentence for cards. */
+  cardText: string;
+  /** Photo from the site's own library. */
+  image: string;
+  challenge: { intro: string[]; points: Partial<Card>[]; closing?: string };
   approach: { intro: string; steps: Step[] };
   impact: {
     intro: string;
@@ -43,6 +45,79 @@ export interface CaseStudy {
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
+  {
+    slug: "financial-services-bulk-hiring",
+    industry: "Financial Services",
+    service: "Bulk hiring that turns up for training",
+    result: { figure: "40x", text: "growth in branch coverage" },
+    name: "Financial services: bulk hiring that turns up for training",
+    title: "Financial Services Case Study: Bulk Hiring",
+    description:
+      "How full vetting before shortlisting fixed training no-shows for a financial services client and grew our mandate from 1 branch to 40.",
+    summary:
+      "TalentiFi-X fixed a financial services company's training no-show problem by fully vetting every candidate before shortlisting. That reliability grew the partnership from 1 branch to 40.",
+    atAGlance: [
+      { metric: "Problem before TalentiFi-X", figure: "Only 5% of shortlisted candidates in bulk drives attended training" },
+      { metric: "Our model", figure: "100% vetting of every candidate before shortlisting" },
+      { metric: "Turnaround", figure: "Batches of at least 20 candidates within 5 business days" },
+      { metric: "Branch coverage", figure: "1 branch at the start, 40 branches now (40x)" },
+      { metric: "Retention lever", figure: "Clear salary and role growth path for joinees who complete 6 months" },
+      { metric: "Business outcome", figure: "Agreement signed; access expanded to 40 branches" },
+    ],
+    cardText: "Full vetting before shortlisting fixed training no-shows and took us from 1 branch to 40.",
+    image: "/talent/data-analytics-talent/decision-intelligence.webp",
+    challenge: {
+      intro: ["In the client's bulk hiring drives, only 5% of shortlisted candidates turned up for the training session."],
+      points: [
+        { text: "For every 100 candidates shortlisted, just 5 reached training." },
+        { text: "At that rate, filling one training batch of 20 would take about 400 shortlisted candidates." },
+        { text: "That wastes a great deal of interviewing, coordination and trainer time." },
+        { text: "Planned batches start under-filled." },
+      ],
+    },
+    approach: {
+      intro:
+        "We vet 100% of candidates before they reach the shortlist. The goal is not only that a candidate is hired, but that they attend training.",
+      steps: [
+        { title: "Full vetting of every profile", text: "Each candidate is checked for fit and for genuine intent to join before being shortlisted." },
+        { title: "Commitment to training confirmed upfront", text: "Candidates are briefed on the training session and confirm they will attend before their names go to the client." },
+        { title: "Career growth explained at the start", text: "Each candidate hears how salary and position grow after 6 months in the role, which gives them a reason to show up and stay." },
+        { title: "Fixed turnaround", text: "Each bulk requirement of at least 20 candidates is delivered within 5 business days." },
+      ],
+    },
+    impact: {
+      intro: "The client expanded our mandate from 1 branch to 40, a 40-fold increase in coverage after the agreement was signed.",
+      figures: [
+        { value: "1 to 40", label: "branches covered since we started" },
+        { value: "100%", label: "of candidates vetted before shortlisting" },
+        { value: "20+", label: "candidates in every batch" },
+        { value: "5 days", label: "in business days, to deliver a batch" },
+      ],
+      points: [
+        { title: "Commercial outcome", text: "The client signed the agreement with TalentiFi-X." },
+        { title: "Branch expansion", text: "We started with 1 branch and now have access to 40." },
+        { title: "Delivery standard", text: "Every bulk requirement is at least 20 candidates within 5 business days." },
+        { title: "Training attendance", text: "Full vetting replaced a 5% show-up rate." },
+      ],
+    },
+    solved: [
+      ["Getting shortlisted candidates to attend training", "Only 5% attended before, so each training batch needed a very large shortlist", "100% vetting, with attendance at training confirmed before shortlisting"],
+      ["Delivering volume quickly", "Batches of at least 20 candidates within 5 business days", "A repeatable vetting process run across branches"],
+    ],
+    retention:
+      "We explain career growth to every candidate before they join: how their salary and position can move up once they complete 6 months. This gives candidates a clear milestone to work toward and a reason to stay past the early months.",
+    why: {
+      intro: "TalentiFi-X measures success by who turns up and stays, not by how many profiles are sent.",
+      points: [
+        { title: "Quality over volume", text: "Full vetting means fewer, stronger shortlists and far less waste in interviews and training." },
+        { title: "Speed at scale", text: "Batches of 20 or more in 5 business days, so training calendars can be planned with confidence." },
+        { title: "Built to scale across branches", text: "One process, repeated reliably, took us from 1 branch to 40." },
+        { title: "Retention built into hiring", text: "Candidates join with a clear picture of their 6-month growth path." },
+      ],
+    },
+    published: "2026-12-16",
+    updated: "2026-12-16",
+  },
   {
     slug: "fintech-high-volume-field-hiring",
     industry: "Fintech",
@@ -62,19 +137,19 @@ export const CASE_STUDIES: CaseStudy[] = [
       { metric: "Retention benchmark", figure: "Joinees staying beyond 2 months" },
       { metric: "Business outcome", figure: "Agreement signed; client opening more states to TalentiFi-X" },
     ],
-    overviewImage: { src: "/assets/home/cards/service-fintech-cybersecurity.webp", alt: "Payment card and smartphone" },
+    cardText: "A field-recruiting model that beats a minimum of 100 hires a month.",
+    image: "/assets/home/cards/service-fintech-cybersecurity.webp",
     challenge: {
       intro: [
         "The client needed at least 100 new joinees every month, month after month. This was a running pipeline, not a one-off hiring drive.",
         "This kind of volume hiring puts pressure on two points: daily consistency and early attrition.",
       ],
       points: [
-        "Daily consistency. To reach 100 a month, joinees have to arrive every working day. Lost days are hard to make up at the end of the month.",
-        "Early attrition. A hire who leaves within the first few weeks means re-hiring, re-onboarding and lost productivity. The mandate only works if joinees stay.",
+        { title: "Daily consistency", text: "To reach 100 a month, joinees have to arrive every working day. Lost days are hard to make up at the end of the month." },
+        { title: "Early attrition", text: "A hire who leaves within the first few weeks means re-hiring, re-onboarding and lost productivity. The mandate only works if joinees stay." },
       ],
       closing: "So the client measured success on two things: joinees every day, and those joinees still in their roles after two months.",
     },
-    challengesImage: { src: "/talent/erp-sap-talent/business-transformation.webp", alt: "Team planning work on a whiteboard" },
     approach: {
       intro:
         "We moved recruitment off job portals and into the field. Dedicated field recruiters meet candidates in person and run the hiring on the ground.",
@@ -125,79 +200,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     updated: "2026-12-16",
   },
   {
-    slug: "financial-services-bulk-hiring",
-    industry: "Financial Services",
-    service: "Bulk hiring that turns up for training",
-    result: { figure: "40x", text: "growth in branch coverage" },
-    name: "Financial services: bulk hiring that turns up for training",
-    title: "Financial Services Case Study: Bulk Hiring",
-    description:
-      "How full vetting before shortlisting fixed training no-shows for a financial services client and grew our mandate from 1 branch to 40.",
-    summary:
-      "TalentiFi-X fixed a financial services company's training no-show problem by fully vetting every candidate before shortlisting. That reliability grew the partnership from 1 branch to 40.",
-    atAGlance: [
-      { metric: "Problem before TalentiFi-X", figure: "Only 5% of shortlisted candidates in bulk drives attended training" },
-      { metric: "Our model", figure: "100% vetting of every candidate before shortlisting" },
-      { metric: "Turnaround", figure: "Batches of at least 20 candidates within 5 business days" },
-      { metric: "Branch coverage", figure: "1 branch at the start, 40 branches now (40x)" },
-      { metric: "Retention lever", figure: "Clear salary and role growth path for joinees who complete 6 months" },
-      { metric: "Business outcome", figure: "Agreement signed; access expanded to 40 branches" },
-    ],
-    overviewImage: { src: "/talent/data-analytics-talent/decision-intelligence.webp", alt: "Colleagues reviewing charts in a meeting" },
-    challenge: {
-      intro: ["In the client's bulk hiring drives, only 5% of shortlisted candidates turned up for the training session."],
-      points: [
-        "For every 100 candidates shortlisted, just 5 reached training.",
-        "At that rate, filling one training batch of 20 would take about 400 shortlisted candidates.",
-        "That wastes a great deal of interviewing, coordination and trainer time.",
-        "Planned batches start under-filled.",
-      ],
-    },
-    challengesImage: { src: "/assets/home/story-waiting-desk.webp", alt: "Tall stack of papers on an office desk" },
-    approach: {
-      intro:
-        "We vet 100% of candidates before they reach the shortlist. The goal is not only that a candidate is hired, but that they attend training.",
-      steps: [
-        { title: "Full vetting of every profile", text: "Each candidate is checked for fit and for genuine intent to join before being shortlisted." },
-        { title: "Commitment to training confirmed upfront", text: "Candidates are briefed on the training session and confirm they will attend before their names go to the client." },
-        { title: "Career growth explained at the start", text: "Each candidate hears how salary and position grow after 6 months in the role, which gives them a reason to show up and stay." },
-        { title: "Fixed turnaround", text: "Each bulk requirement of at least 20 candidates is delivered within 5 business days." },
-      ],
-    },
-    impact: {
-      intro: "The client expanded our mandate from 1 branch to 40, a 40-fold increase in coverage after the agreement was signed.",
-      figures: [
-        { value: "1 to 40", label: "branches covered since we started" },
-        { value: "100%", label: "of candidates vetted before shortlisting" },
-        { value: "20+", label: "candidates in every batch" },
-        { value: "5 days", label: "in business days, to deliver a batch" },
-      ],
-      points: [
-        { title: "Commercial outcome", text: "The client signed the agreement with TalentiFi-X." },
-        { title: "Branch expansion", text: "We started with 1 branch and now have access to 40." },
-        { title: "Delivery standard", text: "Every bulk requirement is at least 20 candidates within 5 business days." },
-        { title: "Training attendance", text: "Full vetting replaced a 5% show-up rate." },
-      ],
-    },
-    solved: [
-      ["Getting shortlisted candidates to attend training", "Only 5% attended before, so each training batch needed a very large shortlist", "100% vetting, with attendance at training confirmed before shortlisting"],
-      ["Delivering volume quickly", "Batches of at least 20 candidates within 5 business days", "A repeatable vetting process run across branches"],
-    ],
-    retention:
-      "We explain career growth to every candidate before they join: how their salary and position can move up once they complete 6 months. This gives candidates a clear milestone to work toward and a reason to stay past the early months.",
-    why: {
-      intro: "TalentiFi-X measures success by who turns up and stays, not by how many profiles are sent.",
-      points: [
-        { title: "Quality over volume", text: "Full vetting means fewer, stronger shortlists and far less waste in interviews and training." },
-        { title: "Speed at scale", text: "Batches of 20 or more in 5 business days, so training calendars can be planned with confidence." },
-        { title: "Built to scale across branches", text: "One process, repeated reliably, took us from 1 branch to 40." },
-        { title: "Retention built into hiring", text: "Candidates join with a clear picture of their 6-month growth path." },
-      ],
-    },
-    published: "2026-12-16",
-    updated: "2026-12-16",
-  },
-  {
     slug: "banking-bulk-hiring",
     industry: "Banking",
     service: "Bulk hiring at 3 days' notice",
@@ -216,16 +218,16 @@ export const CASE_STUDIES: CaseStudy[] = [
       { metric: "Retention lever", figure: "Candidates told about internal job postings (IJPs) open to them after probation" },
       { metric: "Outcome", figure: "Quality and volume delivered on every bulk requirement given to us" },
     ],
-    overviewImage: { src: "/talent/cybersecurity-talent/security-business.webp", alt: "Business team reviewing reports at a table" },
+    cardText: "A ready pipeline of fully screened candidates, each time a bulk need comes up.",
+    image: "/talent/cybersecurity-talent/security-business.webp",
     challenge: {
       intro: ["The bank needed bulk hires on just 3 days' notice: 20 candidates within 3 business days, each time a requirement opened."],
       points: [
-        "A conventional hiring cycle cannot fit that window.",
-        "Sourcing, screening, credit checks and interviews usually take weeks.",
-        "Many suitable candidates are also serving notice periods of up to 3 months, which is about 30 times longer than the turnaround the bank needed.",
+        { text: "A conventional hiring cycle cannot fit that window." },
+        { text: "Sourcing, screening, credit checks and interviews usually take weeks." },
+        { text: "Many suitable candidates are also serving notice periods of up to 3 months, which is about 30 times longer than the turnaround the bank needed." },
       ],
     },
-    challengesImage: { src: "/talent/ai-machine-learning-talent/human-layer.webp", alt: "Two people comparing plans beside a laptop" },
     approach: {
       intro:
         "We do the screening before the requirement arrives. TalentiFi-X always keeps candidates in the pipeline who are fully screened and meet every item on the bank's checklist.",

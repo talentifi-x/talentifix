@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@components/seo/Breadcrumbs";
 import { JsonLd } from "@components/seo/JsonLd";
 import { CaseStudyCta } from "@components/caseStudies/CaseStudyCta";
-import { CaseStudyTiles } from "@components/caseStudies/CaseStudyTiles";
+import { IndustryPill } from "@components/caseStudies/IndustryPill";
 import { CASE_STUDIES, caseStudyPath } from "@data/caseStudies";
 import { absoluteUrl, buildTitle, jsonLdGraph, pageMetadata, pageShareImage, webPageNode } from "@lib/seo";
 
@@ -60,9 +63,60 @@ export default function CaseStudiesPage() {
       </section>
 
       <section aria-label="Case studies" className="w-full bg-grey-accent/60 px-site py-16 lg:py-24">
-        <div className="mx-auto max-w-site">
-          <CaseStudyTiles studies={CASE_STUDIES} />
-        </div>
+        <ul className="mx-auto flex max-w-site flex-col gap-12 lg:gap-20">
+          {CASE_STUDIES.map((study, i) => {
+            // The photo swaps sides row by row; the white card always overlaps it.
+            const flip = i % 2 === 1;
+            return (
+              <li key={study.slug} className="group relative grid grid-cols-1 lg:grid-cols-12 lg:items-center">
+                <div
+                  className={`relative aspect-[3/2] overflow-hidden rounded-3xl bg-grey-accent lg:row-start-1 ${
+                    flip ? "lg:col-start-6 lg:col-end-13" : "lg:col-start-1 lg:col-end-8"
+                  }`}
+                >
+                  <Image
+                    src={study.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1023px) 100vw, 820px"
+                    preload={i === 0}
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                </div>
+                <div
+                  className={`relative z-10 mx-4 -mt-16 rounded-3xl bg-white p-6 shadow-[0_30px_70px_-28px_rgba(15,23,80,0.4)] transition-[transform,box-shadow] duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_40px_80px_-28px_rgba(0,0,255,0.4)] has-focus-visible:ring-2 has-focus-visible:ring-primary has-focus-visible:ring-offset-2 sm:p-9 lg:row-start-1 lg:mx-0 lg:mt-0 lg:p-11 ${
+                    flip ? "lg:col-start-1 lg:col-end-7" : "lg:col-start-7 lg:col-end-13"
+                  }`}
+                >
+                  <IndustryPill industry={study.industry} />
+                  <h2 className="mt-5 font-notch text-[26px] font-bold leading-[1.15] text-balance text-dark sm:text-[34px]">
+                    <Link
+                      href={caseStudyPath(study)}
+                      className="transition-colors group-hover:text-primary after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none"
+                    >
+                      {study.service}
+                      <span className="sr-only">: {study.industry} case study</span>
+                    </Link>
+                  </h2>
+                  <p className="mt-4 text-[16px] leading-relaxed text-dark/75 lg:text-[17px]">{study.summary}</p>
+                  <div className="mt-6 flex flex-col items-start gap-5 border-t border-gray-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                    <p>
+                      <span className="block font-notch text-[42px] font-bold leading-none text-primary">{study.result.figure}</span>
+                      <span className="mt-1.5 block font-notch text-[17px] font-bold leading-snug text-dark">{study.result.text}</span>
+                    </p>
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-[5px] bg-primary px-6 py-3 text-[15px] font-bold text-white transition-colors group-hover:bg-blue"
+                    >
+                      Read Case Study
+                      <ArrowRight className="size-4" />
+                    </span>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       <CaseStudyCta secondary={{ href: "/solutions", label: "All staffing solutions" }} />
