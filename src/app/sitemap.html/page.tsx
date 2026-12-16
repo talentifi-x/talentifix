@@ -72,7 +72,7 @@ export default async function SitemapHtmlPage() {
         { href: "/about", label: "About our approach and leadership" },
         { href: "/contact", label: "Contact our team" },
         { href: "/case-studies", label: "Client case studies" },
-        ...CASE_STUDIES.map((study) => ({ href: caseStudyPath(study), label: study.h1 })),
+        ...CASE_STUDIES.map((study) => ({ href: caseStudyPath(study), label: study.name })),
         { href: "/media", label: "Media and industry presence" },
         { href: "/insights/talentifi-x-gcc-summit-2026", label: "GCC Summit 2026: talent themes from Bengaluru" },
         { href: "/privacy-policy", label: "Privacy policy" },

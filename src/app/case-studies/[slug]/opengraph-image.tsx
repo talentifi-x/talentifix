@@ -13,7 +13,7 @@ export function generateStaticParams() {
 export default async function CaseStudyShareImage({ params }: { params: Promise<{ slug: string }> }) {
   const study = caseStudyBySlug((await params).slug);
   return renderShareImage({
-    headline: study?.h1 ?? "Client case study",
+    headline: study?.name ?? "Client case study",
     subline: "Client case study. Human led. AI assisted.",
   });
 }

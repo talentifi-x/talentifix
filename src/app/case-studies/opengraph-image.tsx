@@ -8,6 +8,6 @@ export const contentType = "image/png";
 export default async function CaseStudiesShareImage() {
   return renderShareImage({
     headline: "Client case studies",
-    subline: "Bulk and volume hiring for Paytm, L&T Finance and Equitas.",
+    subline: "Bulk and volume hiring in fintech, financial services and banking.",
   });
 }

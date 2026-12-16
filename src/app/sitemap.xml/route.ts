@@ -56,7 +56,7 @@ async function sitemapEntries(): Promise<Entry[]> {
 
   const caseStudyRoutes: Entry[] = CASE_STUDIES.map((study) => ({
     url: `${baseUrl}${caseStudyPath(study)}`,
-    lastModified: new Date(`${study.published}T00:00:00Z`).toISOString(),
+    lastModified: new Date(`${study.updated}T00:00:00Z`).toISOString(),
     priority: 0.8,
   }));
 

@@ -57,7 +57,7 @@ export async function GET() {
     "## Client case studies",
     "",
     link("/case-studies", "All client case studies"),
-    ...CASE_STUDIES.map((study) => link(caseStudyPath(study), study.h1, study.summary)),
+    ...CASE_STUDIES.map((study) => link(caseStudyPath(study), study.name, study.summary)),
     "",
     "## Articles",
     "",

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CASE_STUDIES } from "@data/caseStudies";
-import { CaseStudyCards } from "@components/caseStudies/CaseStudyCards";
+import { CaseStudyTiles } from "@components/caseStudies/CaseStudyTiles";
 
 /**
  * Client case studies, straight after the client logos: the logos say who we
@@ -17,7 +17,7 @@ export function CaseStudiesSection() {
               Case Studies<span className="text-secondary">.</span>
             </h2>
             <p className="max-w-2xl text-base leading-relaxed text-dark/70 md:text-lg">
-              How we delivered high-volume and short-notice hiring for Paytm, L&amp;T Finance and Equitas Small Finance Bank.
+              How we delivered high-volume and short-notice hiring for clients in fintech, financial services and banking.
             </p>
           </div>
           <Link
@@ -29,7 +29,7 @@ export function CaseStudiesSection() {
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
-        <CaseStudyCards studies={CASE_STUDIES.slice(0, 3)} />
+        <CaseStudyTiles studies={CASE_STUDIES.slice(0, 3)} />
       </div>
     </section>
   );
