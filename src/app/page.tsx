@@ -14,6 +14,7 @@ import WhereWeSpecializeSection from "@components/home/WhereWeSpecializeSection"
 import TheOriginSection from "@components/home/TheOriginSection";
 import TheNextStepSection from "@components/home/TheNextStepSection";
 import { ClientsSection } from "@components/home/ClientsSection";
+import { CaseStudiesSection } from "@components/home/CaseStudiesSection";
 import { MediaSection } from "@components/home/MediaSection";
 import { Bannertwo } from "@components/home/Bannertwo";
 import { Bannerthree } from "@components/home/Bannerthree";
@@ -42,6 +43,7 @@ export default function Home() {
       <Bannertwo />
       <Bannerthree />
       <ClientsSection />
+      <CaseStudiesSection />
       <TechnologyStaffingSection />
       <StorySection />
       <MediaSection />

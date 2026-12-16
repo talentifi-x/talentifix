@@ -6,6 +6,7 @@ import {
 } from "@/sanity/lib/queries";
 import { blogPosts } from "@data/blogData";
 import { livePages } from "@data/content";
+import { CASE_STUDIES, caseStudyPath } from "@data/caseStudies";
 import { SITE_URL, jsonLdGraph, pageMetadata, webPageNode } from "@lib/seo";
 import { JsonLd } from "@components/seo/JsonLd";
 import { PageUpdated } from "@components/content/PageUpdated";
@@ -70,6 +71,8 @@ export default async function SitemapHtmlPage() {
         { href: "/", label: "TalentiFi-X home" },
         { href: "/about", label: "About our approach and leadership" },
         { href: "/contact", label: "Contact our team" },
+        { href: "/case-studies", label: "Client case studies" },
+        ...CASE_STUDIES.map((study) => ({ href: caseStudyPath(study), label: study.h1 })),
         { href: "/media", label: "Media and industry presence" },
         { href: "/insights/talentifi-x-gcc-summit-2026", label: "GCC Summit 2026: talent themes from Bengaluru" },
         { href: "/privacy-policy", label: "Privacy policy" },

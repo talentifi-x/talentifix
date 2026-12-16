@@ -163,6 +163,17 @@ const RULES: [RegExp, LucideIcon][] = [
   [/container|kubernetes/i, Container],
   [/observability|monitoring/i, Radar],
   [/analytics/i, ChartColumn],
+  // Case study cards.
+  [/^daily/i, CalendarCheck],
+  [/^early attrition|^retention/i, UserCheck],
+  [/^ground presence/i, Compass],
+  [/^(expanded mandate|branch expansion|built to scale)/i, TrendingUp],
+  [/^speed/i, Rocket],
+  [/^consistency$/i, CircleCheck],
+  [/^delivery standard/i, Target],
+  [/^range across/i, Layers],
+  [/^pipeline, not/i, Users],
+  [/^banking-grade/i, ShieldCheck],
 ];
 
 export function cardIcon(title: string): LucideIcon {

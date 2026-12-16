@@ -1,6 +1,7 @@
 import { getAllSanityPosts } from "@/sanity/lib/queries";
 import { CDN_CACHE_CONTROL, SITE_URL, truncateAtSentence } from "@lib/seo";
 import { livePages, type ContentPage } from "@data/content";
+import { CASE_STUDIES, caseStudyPath } from "@data/caseStudies";
 
 /**
  * /llms.txt: a plain-text map of the site for AI assistants (llmstxt.org).
@@ -53,6 +54,11 @@ export async function GET() {
       const pages = livePages().filter(includes);
       return pages.length ? [`## ${heading}`, "", ...pages.map((page) => link(page.path, page.h1, page.summary)), ""] : [];
     }),
+    "## Client case studies",
+    "",
+    link("/case-studies", "All client case studies"),
+    ...CASE_STUDIES.map((study) => link(caseStudyPath(study), study.h1, study.summary)),
+    "",
     "## Articles",
     "",
     ...posts

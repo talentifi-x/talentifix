@@ -4,6 +4,7 @@ import {
 } from "@/sanity/lib/queries";
 import { blogPosts } from "@data/blogData";
 import { livePages } from "@data/content";
+import { CASE_STUDIES, caseStudyPath } from "@data/caseStudies";
 import { SITE_URL } from "@lib/seo";
 import { PAGE_MODIFIED } from "@lib/pageDates";
 
@@ -34,6 +35,7 @@ async function sitemapEntries(): Promise<Entry[]> {
     { url: baseUrl, priority: 1.0 },
     { url: `${baseUrl}/about`, priority: 0.8 },
     { url: `${baseUrl}/solutions`, priority: 0.8 },
+    { url: `${baseUrl}/case-studies`, priority: 0.8 },
     { url: `${baseUrl}/blog`, priority: 0.9 },
     { url: `${baseUrl}/jobs`, priority: 0.9 },
     { url: `${baseUrl}/contact`, priority: 0.7 },
@@ -50,6 +52,12 @@ async function sitemapEntries(): Promise<Entry[]> {
     url: `${baseUrl}${page.path}`,
     lastModified: new Date(`${page.updated}T00:00:00Z`).toISOString(),
     priority: page.kind === "hub" ? 0.7 : 0.8,
+  }));
+
+  const caseStudyRoutes: Entry[] = CASE_STUDIES.map((study) => ({
+    url: `${baseUrl}${caseStudyPath(study)}`,
+    lastModified: new Date(`${study.published}T00:00:00Z`).toISOString(),
+    priority: 0.8,
   }));
 
   let blogRoutes: Entry[];
@@ -90,7 +98,7 @@ async function sitemapEntries(): Promise<Entry[]> {
     const path = entry.url.slice(baseUrl.length) || "/";
     return PAGE_MODIFIED[path] ? { ...entry, lastModified: PAGE_MODIFIED[path] } : entry;
   });
-  return [...datedStaticRoutes, ...contentRoutes, ...blogRoutes, ...jobRoutes];
+  return [...datedStaticRoutes, ...contentRoutes, ...caseStudyRoutes, ...blogRoutes, ...jobRoutes];
 }
 
 const escapeXml = (s: string) =>

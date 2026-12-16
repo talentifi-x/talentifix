@@ -237,6 +237,9 @@ export function Header({ menu }: { menu: SolutionsMenu }) {
                 </div>
               )}
             </div>
+            <Link href="/case-studies" className={getLinkClasses("/case-studies")}>
+              Case Studies
+            </Link>
             <Link href="/about" className={getLinkClasses("/about")}>
               About
             </Link>
@@ -324,6 +327,13 @@ export function Header({ menu }: { menu: SolutionsMenu }) {
                   </div>
                 )}
               </div>
+              <Link
+                href="/case-studies"
+                className={getMobileLinkClasses("/case-studies")}
+                onClick={closeMobileMenu}
+              >
+                Case Studies
+              </Link>
               <Link
                 href="/blog"
                 className={getMobileLinkClasses("/blog")}

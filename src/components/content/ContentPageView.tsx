@@ -38,7 +38,7 @@ const formatDate = (iso: string) =>
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** The brand heading style: the last word in blue, ending on a blue full stop. */
-function TwoTone({ text }: { text: string }) {
+export function TwoTone({ text }: { text: string }) {
   const trimmed = text.trim();
   const ends = /[.?!]$/.test(trimmed);
   const cut = trimmed.lastIndexOf(" ");
