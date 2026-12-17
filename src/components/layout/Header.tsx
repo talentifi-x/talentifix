@@ -185,14 +185,14 @@ export function Header({ menu }: { menu: SolutionsMenu }) {
 
       {/* Navigation Bar */}
       <nav className="w-full bg-white h-20 shadow-sm relative z-50">
-        <div className="w-full max-w-7xl mx-auto h-full px-site flex items-center justify-between">
+        <div className="w-full max-w-7xl mx-auto h-full px-site flex items-center justify-between gap-3">
           {/* Logo */}
           <div className="flex items-center gap-2">
             {/* No fixed height: a 200px-tall box overflowed the 80px nav and its
                 invisible lower half swallowed taps on the sticky blog filter bar. */}
             <Link
               href="/"
-              className="w-44 shrink-0 flex items-center justify-center"
+              className="w-44 lg:w-40 shrink-0 flex items-center justify-center"
             >
               <Image
                 src="/logos/logo.svg"
@@ -205,7 +205,7 @@ export function Header({ menu }: { menu: SolutionsMenu }) {
           </div>
 
           {/* Desktop Links */}
-          <div className="hidden lg:flex items-center gap-4 text-[15px] whitespace-nowrap">
+          <div className="hidden lg:flex items-center gap-2.5 text-[14px] whitespace-nowrap">
             <Link href="/" className={getLinkClasses("/")}>
               Home
             </Link>
@@ -252,12 +252,19 @@ export function Header({ menu }: { menu: SolutionsMenu }) {
             <Link href="/media" className={getLinkClasses("/media")}>
               Media
             </Link>
+            <Link
+              href="/services/software-testing-qa"
+              className={getLinkClasses("/services/software-testing-qa")}
+              aria-current={isActive("/services/software-testing-qa") ? "page" : undefined}
+            >
+              Beyond Staffing
+            </Link>
           </div>
 
           {/* CTA Button (Desktop) */}
           <Link
             href="/start-hiring"
-            className="hidden lg:flex shrink-0 items-center gap-2 whitespace-nowrap bg-[#0000FF] text-white px-5 py-3 rounded-[5px] text-[15px] font-bold uppercase hover:bg-primary/90 transition-colors"
+            className="hidden lg:flex shrink-0 items-center gap-2 whitespace-nowrap bg-[#0000FF] text-white px-4 py-3 rounded-[5px] text-[14px] font-bold uppercase hover:bg-primary/90 transition-colors"
           >
             HIRE TALENT
             <ArrowRight size={20} />
@@ -354,6 +361,14 @@ export function Header({ menu }: { menu: SolutionsMenu }) {
                 onClick={closeMobileMenu}
               >
                 Media
+              </Link>
+              <Link
+                href="/services/software-testing-qa"
+                className={getMobileLinkClasses("/services/software-testing-qa")}
+                aria-current={isActive("/services/software-testing-qa") ? "page" : undefined}
+                onClick={closeMobileMenu}
+              >
+                Beyond Staffing
               </Link>
               <Link
                 href="/start-hiring"
